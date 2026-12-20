@@ -12,6 +12,7 @@ namespace Scripts.VecEnv.Core
         public static bool LoadingDone = false;
         public static string SceneToLoad = null;
         public static GymAgentManager GymAgentManager { get; set; }
+        public static TransportSettings TransportSettings { get; private set; } = TransportSettings.Default;
         private static Dictionary<string, string> _args;
         private static bool _sceneCallbacksRegistered;
         private static int? _configuredTimeoutMilliseconds;
@@ -27,6 +28,7 @@ namespace Scripts.VecEnv.Core
             LoadingDone = false;
             SceneToLoad = null;
             GymAgentManager = null;
+            TransportSettings = TransportSettings.Default;
             _args = null;
             _sceneCallbacksRegistered = false;
             _configuredTimeoutMilliseconds = null;
@@ -75,11 +77,16 @@ namespace Scripts.VecEnv.Core
         {
             _args = GetCommandlineArgs();
 
-            if (_args.TryGetValue("-channel", out var channel))
+            if (_args.TryGetValue("-channel", out var channel) && int.TryParse(channel, out var port))
             {
-                int.TryParse(channel, out var channelValue);
-                CommunicatorHttpServer.channel = channelValue;
-                Debug.Log($"Channel value: {channelValue}");
+                TransportSettings = TransportSettings.WithPort(port);
+                Debug.Log($"Channel value: {port}");
+            }
+
+            if (_args.TryGetValue("-transport", out var transport) && !string.IsNullOrWhiteSpace(transport))
+            {
+                TransportSettings = TransportSettings.WithName(transport.Trim());
+                Debug.Log($"Transport value: {TransportSettings.Name}");
             }
 
             if (_args.TryGetValue("-timeout", out var timeout))

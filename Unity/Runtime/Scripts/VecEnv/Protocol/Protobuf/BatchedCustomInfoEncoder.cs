@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
-using ExternalCommunication;
+using Scripts.VecEnv.Message;
+using Scripts.VecEnv.Protocol.Protobuf.Wire;
 
-namespace Scripts.VecEnv.Message
+namespace Scripts.VecEnv.Protocol.Protobuf
 {
     public static class BatchedCustomInfoEncoder
     {

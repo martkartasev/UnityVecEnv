@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
-using ExternalCommunication;
 using Google.Protobuf;
+using Scripts.VecEnv.Message;
+using Scripts.VecEnv.Protocol.Protobuf.Wire;
 using UnityEngine;
 
-namespace Scripts.VecEnv.Message
+namespace Scripts.VecEnv.Protocol.Protobuf
 {
     public static class BatchedObservationEncoder
     {

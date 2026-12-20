@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using ExternalCommunication;
 using UnityEngine;
-using Quaternion = UnityEngine.Quaternion;
-using Vector3 = UnityEngine.Vector3;
 
 namespace Scripts.VecEnv.Message
 {
@@ -127,9 +124,37 @@ namespace Scripts.VecEnv.Message
     {
         public AgentAction[] AgentActions;
         public int PhysicsStepCount;
-        public float TimeScale;
+        public float? TimeScale;
         public bool ApplyActionEveryStep;
         public string[] UiStrings;
+    }
+
+    public readonly struct StepResult
+    {
+        public readonly AgentObservation[] Observations;
+        public readonly EnvironmentState[] States;
+        public readonly float[] Rewards;
+        public readonly Info[] Infos;
+
+        public StepResult(AgentObservation[] observations, EnvironmentState[] states, float[] rewards, Info[] infos)
+        {
+            Observations = observations;
+            States = states;
+            Rewards = rewards;
+            Infos = infos;
+        }
+    }
+
+    public readonly struct ResetResult
+    {
+        public readonly AgentObservation[] Observations;
+        public readonly Info[] Infos;
+
+        public ResetResult(AgentObservation[] observations, Info[] infos)
+        {
+            Observations = observations;
+            Infos = infos;
+        }
     }
 
     public enum CustomInfoValueType

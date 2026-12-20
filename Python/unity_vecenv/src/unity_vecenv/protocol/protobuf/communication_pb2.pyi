@@ -7,49 +7,60 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
+class ProtocolVersion(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PROTOCOL_VERSION_UNSPECIFIED: _ClassVar[ProtocolVersion]
+    PROTOCOL_VERSION_CURRENT: _ClassVar[ProtocolVersion]
+
 class AutoResetMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
-    NextStep: _ClassVar[AutoResetMode]
-    SameStep: _ClassVar[AutoResetMode]
-    Disabled: _ClassVar[AutoResetMode]
+    AUTO_RESET_MODE_NEXT_STEP: _ClassVar[AutoResetMode]
+    AUTO_RESET_MODE_SAME_STEP: _ClassVar[AutoResetMode]
+    AUTO_RESET_MODE_DISABLED: _ClassVar[AutoResetMode]
 
 class VisualObservationDataType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
-    UInt8: _ClassVar[VisualObservationDataType]
-    Float32: _ClassVar[VisualObservationDataType]
-NextStep: AutoResetMode
-SameStep: AutoResetMode
-Disabled: AutoResetMode
-UInt8: VisualObservationDataType
-Float32: VisualObservationDataType
+    VISUAL_OBSERVATION_DATA_TYPE_UINT8: _ClassVar[VisualObservationDataType]
+    VISUAL_OBSERVATION_DATA_TYPE_FLOAT32: _ClassVar[VisualObservationDataType]
+PROTOCOL_VERSION_UNSPECIFIED: ProtocolVersion
+PROTOCOL_VERSION_CURRENT: ProtocolVersion
+AUTO_RESET_MODE_NEXT_STEP: AutoResetMode
+AUTO_RESET_MODE_SAME_STEP: AutoResetMode
+AUTO_RESET_MODE_DISABLED: AutoResetMode
+VISUAL_OBSERVATION_DATA_TYPE_UINT8: VisualObservationDataType
+VISUAL_OBSERVATION_DATA_TYPE_FLOAT32: VisualObservationDataType
 
-class InitializeEnvironments(_message.Message):
-    __slots__ = ("autoResetMode", "requestedNumberOfEnvs", "parameters", "sceneName", "reloadScene")
-    AUTORESETMODE_FIELD_NUMBER: _ClassVar[int]
-    REQUESTEDNUMBEROFENVS_FIELD_NUMBER: _ClassVar[int]
+class InitializeRequest(_message.Message):
+    __slots__ = ("protocol_version", "auto_reset_mode", "num_envs", "parameters", "scene_name", "reload_scene")
+    PROTOCOL_VERSION_FIELD_NUMBER: _ClassVar[int]
+    AUTO_RESET_MODE_FIELD_NUMBER: _ClassVar[int]
+    NUM_ENVS_FIELD_NUMBER: _ClassVar[int]
     PARAMETERS_FIELD_NUMBER: _ClassVar[int]
-    SCENENAME_FIELD_NUMBER: _ClassVar[int]
-    RELOADSCENE_FIELD_NUMBER: _ClassVar[int]
-    autoResetMode: AutoResetMode
-    requestedNumberOfEnvs: int
+    SCENE_NAME_FIELD_NUMBER: _ClassVar[int]
+    RELOAD_SCENE_FIELD_NUMBER: _ClassVar[int]
+    protocol_version: int
+    auto_reset_mode: AutoResetMode
+    num_envs: int
     parameters: _containers.RepeatedCompositeFieldContainer[EnvironmentParameter]
-    sceneName: str
-    reloadScene: bool
-    def __init__(self, autoResetMode: _Optional[_Union[AutoResetMode, str]] = ..., requestedNumberOfEnvs: _Optional[int] = ..., parameters: _Optional[_Iterable[_Union[EnvironmentParameter, _Mapping]]] = ..., sceneName: _Optional[str] = ..., reloadScene: bool = ...) -> None: ...
+    scene_name: str
+    reload_scene: bool
+    def __init__(self, protocol_version: _Optional[int] = ..., auto_reset_mode: _Optional[_Union[AutoResetMode, str]] = ..., num_envs: _Optional[int] = ..., parameters: _Optional[_Iterable[_Union[EnvironmentParameter, _Mapping]]] = ..., scene_name: _Optional[str] = ..., reload_scene: bool = ...) -> None: ...
 
-class EnvironmentDescription(_message.Message):
-    __slots__ = ("singleObservationSpace", "singleActionSpace", "trueNumberOfEnvs", "singleVisualObservationSpace", "parameters")
-    SINGLEOBSERVATIONSPACE_FIELD_NUMBER: _ClassVar[int]
-    SINGLEACTIONSPACE_FIELD_NUMBER: _ClassVar[int]
-    TRUENUMBEROFENVS_FIELD_NUMBER: _ClassVar[int]
-    SINGLEVISUALOBSERVATIONSPACE_FIELD_NUMBER: _ClassVar[int]
+class InitializeResponse(_message.Message):
+    __slots__ = ("protocol_version", "single_observation_space", "single_action_space", "num_envs", "single_visual_observation_space", "parameters")
+    PROTOCOL_VERSION_FIELD_NUMBER: _ClassVar[int]
+    SINGLE_OBSERVATION_SPACE_FIELD_NUMBER: _ClassVar[int]
+    SINGLE_ACTION_SPACE_FIELD_NUMBER: _ClassVar[int]
+    NUM_ENVS_FIELD_NUMBER: _ClassVar[int]
+    SINGLE_VISUAL_OBSERVATION_SPACE_FIELD_NUMBER: _ClassVar[int]
     PARAMETERS_FIELD_NUMBER: _ClassVar[int]
-    singleObservationSpace: _containers.RepeatedCompositeFieldContainer[Space]
-    singleActionSpace: _containers.RepeatedCompositeFieldContainer[Space]
-    trueNumberOfEnvs: int
-    singleVisualObservationSpace: _containers.RepeatedCompositeFieldContainer[VisualObservationSpace]
+    protocol_version: int
+    single_observation_space: _containers.RepeatedCompositeFieldContainer[Space]
+    single_action_space: _containers.RepeatedCompositeFieldContainer[Space]
+    num_envs: int
+    single_visual_observation_space: _containers.RepeatedCompositeFieldContainer[VisualObservationSpace]
     parameters: _containers.RepeatedCompositeFieldContainer[EnvironmentParameter]
-    def __init__(self, singleObservationSpace: _Optional[_Iterable[_Union[Space, _Mapping]]] = ..., singleActionSpace: _Optional[_Iterable[_Union[Space, _Mapping]]] = ..., trueNumberOfEnvs: _Optional[int] = ..., singleVisualObservationSpace: _Optional[_Iterable[_Union[VisualObservationSpace, _Mapping]]] = ..., parameters: _Optional[_Iterable[_Union[EnvironmentParameter, _Mapping]]] = ...) -> None: ...
+    def __init__(self, protocol_version: _Optional[int] = ..., single_observation_space: _Optional[_Iterable[_Union[Space, _Mapping]]] = ..., single_action_space: _Optional[_Iterable[_Union[Space, _Mapping]]] = ..., num_envs: _Optional[int] = ..., single_visual_observation_space: _Optional[_Iterable[_Union[VisualObservationSpace, _Mapping]]] = ..., parameters: _Optional[_Iterable[_Union[EnvironmentParameter, _Mapping]]] = ...) -> None: ...
 
 class EnvironmentParameter(_message.Message):
     __slots__ = ("key", "string_value", "float_value", "int_value")
@@ -64,34 +75,34 @@ class EnvironmentParameter(_message.Message):
     def __init__(self, key: _Optional[str] = ..., string_value: _Optional[str] = ..., float_value: _Optional[float] = ..., int_value: _Optional[int] = ...) -> None: ...
 
 class Space(_message.Message):
-    __slots__ = ("name", "continuousSize", "continuousRange", "discreteSize")
+    __slots__ = ("name", "continuous_size", "continuous_ranges", "discrete_sizes")
     NAME_FIELD_NUMBER: _ClassVar[int]
-    CONTINUOUSSIZE_FIELD_NUMBER: _ClassVar[int]
-    CONTINUOUSRANGE_FIELD_NUMBER: _ClassVar[int]
-    DISCRETESIZE_FIELD_NUMBER: _ClassVar[int]
+    CONTINUOUS_SIZE_FIELD_NUMBER: _ClassVar[int]
+    CONTINUOUS_RANGES_FIELD_NUMBER: _ClassVar[int]
+    DISCRETE_SIZES_FIELD_NUMBER: _ClassVar[int]
     name: str
-    continuousSize: int
-    continuousRange: _containers.RepeatedCompositeFieldContainer[MinMax]
-    discreteSize: _containers.RepeatedScalarFieldContainer[int]
-    def __init__(self, name: _Optional[str] = ..., continuousSize: _Optional[int] = ..., continuousRange: _Optional[_Iterable[_Union[MinMax, _Mapping]]] = ..., discreteSize: _Optional[_Iterable[int]] = ...) -> None: ...
+    continuous_size: int
+    continuous_ranges: _containers.RepeatedCompositeFieldContainer[MinMax]
+    discrete_sizes: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, name: _Optional[str] = ..., continuous_size: _Optional[int] = ..., continuous_ranges: _Optional[_Iterable[_Union[MinMax, _Mapping]]] = ..., discrete_sizes: _Optional[_Iterable[int]] = ...) -> None: ...
 
 class MinMax(_message.Message):
-    __slots__ = ("index", "minValue", "maxValue")
+    __slots__ = ("index", "min_value", "max_value")
     INDEX_FIELD_NUMBER: _ClassVar[int]
-    MINVALUE_FIELD_NUMBER: _ClassVar[int]
-    MAXVALUE_FIELD_NUMBER: _ClassVar[int]
+    MIN_VALUE_FIELD_NUMBER: _ClassVar[int]
+    MAX_VALUE_FIELD_NUMBER: _ClassVar[int]
     index: int
-    minValue: float
-    maxValue: float
-    def __init__(self, index: _Optional[int] = ..., minValue: _Optional[float] = ..., maxValue: _Optional[float] = ...) -> None: ...
+    min_value: float
+    max_value: float
+    def __init__(self, index: _Optional[int] = ..., min_value: _Optional[float] = ..., max_value: _Optional[float] = ...) -> None: ...
 
-class Reset(_message.Message):
-    __slots__ = ("envsToReset", "reloadScene")
-    ENVSTORESET_FIELD_NUMBER: _ClassVar[int]
-    RELOADSCENE_FIELD_NUMBER: _ClassVar[int]
-    envsToReset: _containers.RepeatedCompositeFieldContainer[ResetParameters]
-    reloadScene: bool
-    def __init__(self, envsToReset: _Optional[_Iterable[_Union[ResetParameters, _Mapping]]] = ..., reloadScene: bool = ...) -> None: ...
+class ResetRequest(_message.Message):
+    __slots__ = ("envs_to_reset", "reload_scene")
+    ENVS_TO_RESET_FIELD_NUMBER: _ClassVar[int]
+    RELOAD_SCENE_FIELD_NUMBER: _ClassVar[int]
+    envs_to_reset: _containers.RepeatedCompositeFieldContainer[ResetParameters]
+    reload_scene: bool
+    def __init__(self, envs_to_reset: _Optional[_Iterable[_Union[ResetParameters, _Mapping]]] = ..., reload_scene: bool = ...) -> None: ...
 
 class ResetParameters(_message.Message):
     __slots__ = ("index", "continuous", "seed")
@@ -103,53 +114,41 @@ class ResetParameters(_message.Message):
     seed: int
     def __init__(self, index: _Optional[int] = ..., continuous: _Optional[_Iterable[float]] = ..., seed: _Optional[int] = ...) -> None: ...
 
-class Step(_message.Message):
-    __slots__ = ("actions", "stepCount", "timeScale", "applyActionEveryPhysicsStep", "uiStrings")
+class StepRequest(_message.Message):
+    __slots__ = ("actions", "physics_steps", "time_scale", "apply_action_every_physics_step", "ui_strings")
     ACTIONS_FIELD_NUMBER: _ClassVar[int]
-    STEPCOUNT_FIELD_NUMBER: _ClassVar[int]
-    TIMESCALE_FIELD_NUMBER: _ClassVar[int]
-    APPLYACTIONEVERYPHYSICSSTEP_FIELD_NUMBER: _ClassVar[int]
-    UISTRINGS_FIELD_NUMBER: _ClassVar[int]
+    PHYSICS_STEPS_FIELD_NUMBER: _ClassVar[int]
+    TIME_SCALE_FIELD_NUMBER: _ClassVar[int]
+    APPLY_ACTION_EVERY_PHYSICS_STEP_FIELD_NUMBER: _ClassVar[int]
+    UI_STRINGS_FIELD_NUMBER: _ClassVar[int]
     actions: _containers.RepeatedCompositeFieldContainer[Action]
-    stepCount: int
-    timeScale: float
-    applyActionEveryPhysicsStep: bool
-    uiStrings: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, actions: _Optional[_Iterable[_Union[Action, _Mapping]]] = ..., stepCount: _Optional[int] = ..., timeScale: _Optional[float] = ..., applyActionEveryPhysicsStep: bool = ..., uiStrings: _Optional[_Iterable[str]] = ...) -> None: ...
+    physics_steps: int
+    time_scale: float
+    apply_action_every_physics_step: bool
+    ui_strings: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, actions: _Optional[_Iterable[_Union[Action, _Mapping]]] = ..., physics_steps: _Optional[int] = ..., time_scale: _Optional[float] = ..., apply_action_every_physics_step: bool = ..., ui_strings: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class Action(_message.Message):
-    __slots__ = ("agentIndex", "continuous", "discrete")
-    AGENTINDEX_FIELD_NUMBER: _ClassVar[int]
+    __slots__ = ("continuous", "discrete")
     CONTINUOUS_FIELD_NUMBER: _ClassVar[int]
     DISCRETE_FIELD_NUMBER: _ClassVar[int]
-    agentIndex: int
     continuous: _containers.RepeatedScalarFieldContainer[float]
     discrete: _containers.RepeatedScalarFieldContainer[int]
-    def __init__(self, agentIndex: _Optional[int] = ..., continuous: _Optional[_Iterable[float]] = ..., discrete: _Optional[_Iterable[int]] = ...) -> None: ...
-
-class Observation(_message.Message):
-    __slots__ = ("index", "continuous", "discrete")
-    INDEX_FIELD_NUMBER: _ClassVar[int]
-    CONTINUOUS_FIELD_NUMBER: _ClassVar[int]
-    DISCRETE_FIELD_NUMBER: _ClassVar[int]
-    index: int
-    continuous: _containers.RepeatedScalarFieldContainer[float]
-    discrete: _containers.RepeatedScalarFieldContainer[int]
-    def __init__(self, index: _Optional[int] = ..., continuous: _Optional[_Iterable[float]] = ..., discrete: _Optional[_Iterable[int]] = ...) -> None: ...
+    def __init__(self, continuous: _Optional[_Iterable[float]] = ..., discrete: _Optional[_Iterable[int]] = ...) -> None: ...
 
 class VisualObservationSpace(_message.Message):
-    __slots__ = ("name", "shape", "dataType", "low", "high")
+    __slots__ = ("name", "shape", "data_type", "low", "high")
     NAME_FIELD_NUMBER: _ClassVar[int]
     SHAPE_FIELD_NUMBER: _ClassVar[int]
-    DATATYPE_FIELD_NUMBER: _ClassVar[int]
+    DATA_TYPE_FIELD_NUMBER: _ClassVar[int]
     LOW_FIELD_NUMBER: _ClassVar[int]
     HIGH_FIELD_NUMBER: _ClassVar[int]
     name: str
     shape: _containers.RepeatedScalarFieldContainer[int]
-    dataType: VisualObservationDataType
+    data_type: VisualObservationDataType
     low: float
     high: float
-    def __init__(self, name: _Optional[str] = ..., shape: _Optional[_Iterable[int]] = ..., dataType: _Optional[_Union[VisualObservationDataType, str]] = ..., low: _Optional[float] = ..., high: _Optional[float] = ...) -> None: ...
+    def __init__(self, name: _Optional[str] = ..., shape: _Optional[_Iterable[int]] = ..., data_type: _Optional[_Union[VisualObservationDataType, str]] = ..., low: _Optional[float] = ..., high: _Optional[float] = ...) -> None: ...
 
 class BatchedVisualObservation(_message.Message):
     __slots__ = ("name", "data")
@@ -215,7 +214,17 @@ class BatchedFinalInfo(_message.Message):
     final_observation: BatchedObservation
     def __init__(self, final_observation: _Optional[_Union[BatchedObservation, _Mapping]] = ...) -> None: ...
 
-class BatchedStepResults(_message.Message):
+class ResetResponse(_message.Message):
+    __slots__ = ("observation", "custom_indices_i32", "custom")
+    OBSERVATION_FIELD_NUMBER: _ClassVar[int]
+    CUSTOM_INDICES_I32_FIELD_NUMBER: _ClassVar[int]
+    CUSTOM_FIELD_NUMBER: _ClassVar[int]
+    observation: BatchedObservation
+    custom_indices_i32: bytes
+    custom: BatchedCustomInfo
+    def __init__(self, observation: _Optional[_Union[BatchedObservation, _Mapping]] = ..., custom_indices_i32: _Optional[bytes] = ..., custom: _Optional[_Union[BatchedCustomInfo, _Mapping]] = ...) -> None: ...
+
+class StepResponse(_message.Message):
     __slots__ = ("observation", "rewards_f32", "dones", "truncates", "custom_indices_i32", "custom", "final_indices_i32", "final_info")
     OBSERVATION_FIELD_NUMBER: _ClassVar[int]
     REWARDS_F32_FIELD_NUMBER: _ClassVar[int]
@@ -234,51 +243,3 @@ class BatchedStepResults(_message.Message):
     final_indices_i32: bytes
     final_info: BatchedFinalInfo
     def __init__(self, observation: _Optional[_Union[BatchedObservation, _Mapping]] = ..., rewards_f32: _Optional[bytes] = ..., dones: _Optional[bytes] = ..., truncates: _Optional[bytes] = ..., custom_indices_i32: _Optional[bytes] = ..., custom: _Optional[_Union[BatchedCustomInfo, _Mapping]] = ..., final_indices_i32: _Optional[bytes] = ..., final_info: _Optional[_Union[BatchedFinalInfo, _Mapping]] = ...) -> None: ...
-
-class BatchedResetResults(_message.Message):
-    __slots__ = ("observation", "custom_indices_i32", "custom")
-    OBSERVATION_FIELD_NUMBER: _ClassVar[int]
-    CUSTOM_INDICES_I32_FIELD_NUMBER: _ClassVar[int]
-    CUSTOM_FIELD_NUMBER: _ClassVar[int]
-    observation: BatchedObservation
-    custom_indices_i32: bytes
-    custom: BatchedCustomInfo
-    def __init__(self, observation: _Optional[_Union[BatchedObservation, _Mapping]] = ..., custom_indices_i32: _Optional[bytes] = ..., custom: _Optional[_Union[BatchedCustomInfo, _Mapping]] = ...) -> None: ...
-
-class Screenshot(_message.Message):
-    __slots__ = ("camera",)
-    CAMERA_FIELD_NUMBER: _ClassVar[int]
-    camera: Transform
-    def __init__(self, camera: _Optional[_Union[Transform, _Mapping]] = ...) -> None: ...
-
-class Transform(_message.Message):
-    __slots__ = ("position", "euler", "orientation")
-    POSITION_FIELD_NUMBER: _ClassVar[int]
-    EULER_FIELD_NUMBER: _ClassVar[int]
-    ORIENTATION_FIELD_NUMBER: _ClassVar[int]
-    position: Vector3
-    euler: Vector3
-    orientation: Quaternion
-    def __init__(self, position: _Optional[_Union[Vector3, _Mapping]] = ..., euler: _Optional[_Union[Vector3, _Mapping]] = ..., orientation: _Optional[_Union[Quaternion, _Mapping]] = ...) -> None: ...
-
-class Vector3(_message.Message):
-    __slots__ = ("x", "y", "z")
-    X_FIELD_NUMBER: _ClassVar[int]
-    Y_FIELD_NUMBER: _ClassVar[int]
-    Z_FIELD_NUMBER: _ClassVar[int]
-    x: float
-    y: float
-    z: float
-    def __init__(self, x: _Optional[float] = ..., y: _Optional[float] = ..., z: _Optional[float] = ...) -> None: ...
-
-class Quaternion(_message.Message):
-    __slots__ = ("x", "y", "z", "w")
-    X_FIELD_NUMBER: _ClassVar[int]
-    Y_FIELD_NUMBER: _ClassVar[int]
-    Z_FIELD_NUMBER: _ClassVar[int]
-    W_FIELD_NUMBER: _ClassVar[int]
-    x: float
-    y: float
-    z: float
-    w: float
-    def __init__(self, x: _Optional[float] = ..., y: _Optional[float] = ..., z: _Optional[float] = ..., w: _Optional[float] = ...) -> None: ...

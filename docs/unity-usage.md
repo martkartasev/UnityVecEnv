@@ -305,9 +305,10 @@ Command-line arguments accepted by the Unity build (keys are case-insensitive; t
 | Argument | Description |
 |---|---|
 | `-channel <n>` | HTTP server port |
+| `-transport <name>` | Transport to open, by its name in `TransportRegistry` (default `http`) |
 | `-timeout <ms>` | Quit when no step arrives within this time; `0` waits forever (default `3000`) |
 | `-agentcount <n>` | Number of agents or environments to request, depending on scene setup |
 | `-scene <name>` | Scene to load |
 | `-timescale <n>` | Initial `Time.timeScale` |
-| `-decisionperiod <n>` | Physics steps per step when the `Step` message carries none, and for stepping before a client connects (default `10`) |
+| `-decisionperiod <n>` | Physics steps per step when the `StepRequest` carries none, and for stepping before a client connects (default `10`) |
 | `-logfile <path>` | Player log path (Unity's own argument) |

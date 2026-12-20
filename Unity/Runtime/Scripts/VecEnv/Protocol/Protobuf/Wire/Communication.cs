@@ -9,7 +9,7 @@ using pb = global::Google.Protobuf;
 using pbc = global::Google.Protobuf.Collections;
 using pbr = global::Google.Protobuf.Reflection;
 using scg = global::System.Collections.Generic;
-namespace ExternalCommunication {
+namespace Scripts.VecEnv.Protocol.Protobuf.Wire {
 
   /// <summary>Holder for reflection information generated from communication.proto</summary>
   public static partial class CommunicationReflection {
@@ -24,138 +24,144 @@ namespace ExternalCommunication {
     static CommunicationReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "ChNjb21tdW5pY2F0aW9uLnByb3RvEhVFeHRlcm5hbENvbW11bmljYXRpb24i",
-            "3QEKFkluaXRpYWxpemVFbnZpcm9ubWVudHMSOwoNYXV0b1Jlc2V0TW9kZRgB",
-            "IAEoDjIkLkV4dGVybmFsQ29tbXVuaWNhdGlvbi5BdXRvUmVzZXRNb2RlEh0K",
-            "FXJlcXVlc3RlZE51bWJlck9mRW52cxgCIAEoBRI/CgpwYXJhbWV0ZXJzGAMg",
-            "AygLMisuRXh0ZXJuYWxDb21tdW5pY2F0aW9uLkVudmlyb25tZW50UGFyYW1l",
-            "dGVyEhEKCXNjZW5lTmFtZRgEIAEoCRITCgtyZWxvYWRTY2VuZRgFIAEoCCK/",
-            "AgoWRW52aXJvbm1lbnREZXNjcmlwdGlvbhI8ChZzaW5nbGVPYnNlcnZhdGlv",
-            "blNwYWNlGAEgAygLMhwuRXh0ZXJuYWxDb21tdW5pY2F0aW9uLlNwYWNlEjcK",
-            "EXNpbmdsZUFjdGlvblNwYWNlGAIgAygLMhwuRXh0ZXJuYWxDb21tdW5pY2F0",
-            "aW9uLlNwYWNlEhgKEHRydWVOdW1iZXJPZkVudnMYAyABKAUSUwocc2luZ2xl",
-            "VmlzdWFsT2JzZXJ2YXRpb25TcGFjZRgEIAMoCzItLkV4dGVybmFsQ29tbXVu",
-            "aWNhdGlvbi5WaXN1YWxPYnNlcnZhdGlvblNwYWNlEj8KCnBhcmFtZXRlcnMY",
-            "BSADKAsyKy5FeHRlcm5hbENvbW11bmljYXRpb24uRW52aXJvbm1lbnRQYXJh",
-            "bWV0ZXIicAoURW52aXJvbm1lbnRQYXJhbWV0ZXISCwoDa2V5GAEgASgJEhYK",
-            "DHN0cmluZ192YWx1ZRgCIAEoCUgAEhUKC2Zsb2F0X3ZhbHVlGAMgASgCSAAS",
-            "EwoJaW50X3ZhbHVlGAQgASgFSABCBwoFdmFsdWUiewoFU3BhY2USDAoEbmFt",
-            "ZRgBIAEoCRIWCg5jb250aW51b3VzU2l6ZRgCIAEoBRI2Cg9jb250aW51b3Vz",
-            "UmFuZ2UYAyADKAsyHS5FeHRlcm5hbENvbW11bmljYXRpb24uTWluTWF4EhQK",
-            "DGRpc2NyZXRlU2l6ZRgEIAMoBSI7CgZNaW5NYXgSDQoFaW5kZXgYASABKAUS",
-            "EAoIbWluVmFsdWUYAiABKAISEAoIbWF4VmFsdWUYAyABKAIiWQoFUmVzZXQS",
-            "OwoLZW52c1RvUmVzZXQYASADKAsyJi5FeHRlcm5hbENvbW11bmljYXRpb24u",
-            "UmVzZXRQYXJhbWV0ZXJzEhMKC3JlbG9hZFNjZW5lGAIgASgIIlAKD1Jlc2V0",
-            "UGFyYW1ldGVycxINCgVpbmRleBgBIAEoBRISCgpjb250aW51b3VzGAIgAygC",
-            "EhEKBHNlZWQYAyABKAVIAIgBAUIHCgVfc2VlZCK6AQoEU3RlcBIuCgdhY3Rp",
-            "b25zGAEgAygLMh0uRXh0ZXJuYWxDb21tdW5pY2F0aW9uLkFjdGlvbhIWCglz",
-            "dGVwQ291bnQYAiABKAVIAIgBARIWCgl0aW1lU2NhbGUYAyABKAJIAYgBARIj",
-            "ChthcHBseUFjdGlvbkV2ZXJ5UGh5c2ljc1N0ZXAYBCABKAgSEQoJdWlTdHJp",
-            "bmdzGAUgAygJQgwKCl9zdGVwQ291bnRCDAoKX3RpbWVTY2FsZSJCCgZBY3Rp",
-            "b24SEgoKYWdlbnRJbmRleBgBIAEoBRISCgpjb250aW51b3VzGAIgAygCEhAK",
-            "CGRpc2NyZXRlGAMgAygFIkIKC09ic2VydmF0aW9uEg0KBWluZGV4GAEgASgF",
-            "EhIKCmNvbnRpbnVvdXMYAiADKAISEAoIZGlzY3JldGUYAyADKAUilAEKFlZp",
-            "c3VhbE9ic2VydmF0aW9uU3BhY2USDAoEbmFtZRgBIAEoCRINCgVzaGFwZRgC",
-            "IAMoBRJCCghkYXRhVHlwZRgDIAEoDjIwLkV4dGVybmFsQ29tbXVuaWNhdGlv",
-            "bi5WaXN1YWxPYnNlcnZhdGlvbkRhdGFUeXBlEgsKA2xvdxgEIAEoAhIMCgRo",
-            "aWdoGAUgASgCIjYKGEJhdGNoZWRWaXN1YWxPYnNlcnZhdGlvbhIMCgRuYW1l",
-            "GAEgASgJEgwKBGRhdGEYAiABKAwixQEKEkJhdGNoZWRPYnNlcnZhdGlvbhIQ",
-            "CghudW1fZW52cxgBIAEoBRIXCg9jb250aW51b3VzX3NpemUYAiABKAUSFQoN",
-            "ZGlzY3JldGVfc2l6ZRgDIAEoBRIWCg5jb250aW51b3VzX2YzMhgEIAEoDBIU",
-            "CgxkaXNjcmV0ZV9pMzIYBSABKAwSPwoGdmlzdWFsGAYgAygLMi8uRXh0ZXJu",
-            "YWxDb21tdW5pY2F0aW9uLkJhdGNoZWRWaXN1YWxPYnNlcnZhdGlvbiLeAgoR",
-            "QmF0Y2hlZEN1c3RvbUluZm8SDAoEa2V5cxgBIAMoCRISCgp2YWx1ZXNfZjMy",
-            "GAIgASgMEg8KB3ByZXNlbnQYAyABKAwSEAoIa2V5c19pMzIYBCADKAkSEgoK",
-            "dmFsdWVzX2kzMhgFIAEoDBITCgtwcmVzZW50X2kzMhgGIAEoDBIRCglrZXlz",
-            "X2Jvb2wYByADKAkSEwoLdmFsdWVzX2Jvb2wYCCABKAwSFAoMcHJlc2VudF9i",
-            "b29sGAkgASgMEhQKDGtleXNfdmVjdG9yMxgKIAMoCRIaChJ2YWx1ZXNfdmVj",
-            "dG9yM19mMzIYCyABKAwSFwoPcHJlc2VudF92ZWN0b3IzGAwgASgMEhcKD2tl",
-            "eXNfcXVhdGVybmlvbhgNIAMoCRIdChV2YWx1ZXNfcXVhdGVybmlvbl9mMzIY",
-            "DiABKAwSGgoScHJlc2VudF9xdWF0ZXJuaW9uGA8gASgMIlgKEEJhdGNoZWRG",
-            "aW5hbEluZm8SRAoRZmluYWxfb2JzZXJ2YXRpb24YASABKAsyKS5FeHRlcm5h",
-            "bENvbW11bmljYXRpb24uQmF0Y2hlZE9ic2VydmF0aW9uIrkCChJCYXRjaGVk",
-            "U3RlcFJlc3VsdHMSPgoLb2JzZXJ2YXRpb24YASABKAsyKS5FeHRlcm5hbENv",
-            "bW11bmljYXRpb24uQmF0Y2hlZE9ic2VydmF0aW9uEhMKC3Jld2FyZHNfZjMy",
-            "GAIgASgMEg0KBWRvbmVzGAMgASgMEhEKCXRydW5jYXRlcxgEIAEoDBIaChJj",
-            "dXN0b21faW5kaWNlc19pMzIYBSABKAwSOAoGY3VzdG9tGAYgASgLMiguRXh0",
-            "ZXJuYWxDb21tdW5pY2F0aW9uLkJhdGNoZWRDdXN0b21JbmZvEhkKEWZpbmFs",
-            "X2luZGljZXNfaTMyGAcgASgMEjsKCmZpbmFsX2luZm8YCCABKAsyJy5FeHRl",
-            "cm5hbENvbW11bmljYXRpb24uQmF0Y2hlZEZpbmFsSW5mbyKrAQoTQmF0Y2hl",
-            "ZFJlc2V0UmVzdWx0cxI+CgtvYnNlcnZhdGlvbhgBIAEoCzIpLkV4dGVybmFs",
-            "Q29tbXVuaWNhdGlvbi5CYXRjaGVkT2JzZXJ2YXRpb24SGgoSY3VzdG9tX2lu",
-            "ZGljZXNfaTMyGAIgASgMEjgKBmN1c3RvbRgDIAEoCzIoLkV4dGVybmFsQ29t",
-            "bXVuaWNhdGlvbi5CYXRjaGVkQ3VzdG9tSW5mbyI+CgpTY3JlZW5zaG90EjAK",
-            "BmNhbWVyYRgBIAEoCzIgLkV4dGVybmFsQ29tbXVuaWNhdGlvbi5UcmFuc2Zv",
-            "cm0iyAEKCVRyYW5zZm9ybRIwCghwb3NpdGlvbhgBIAEoCzIeLkV4dGVybmFs",
-            "Q29tbXVuaWNhdGlvbi5WZWN0b3IzEjIKBWV1bGVyGAIgASgLMh4uRXh0ZXJu",
-            "YWxDb21tdW5pY2F0aW9uLlZlY3RvcjNIAIgBARI7CgtvcmllbnRhdGlvbhgD",
-            "IAEoCzIhLkV4dGVybmFsQ29tbXVuaWNhdGlvbi5RdWF0ZXJuaW9uSAGIAQFC",
-            "CAoGX2V1bGVyQg4KDF9vcmllbnRhdGlvbiIqCgdWZWN0b3IzEgkKAXgYASAB",
-            "KAISCQoBeRgCIAEoAhIJCgF6GAMgASgCIjgKClF1YXRlcm5pb24SCQoBeBgB",
-            "IAEoAhIJCgF5GAIgASgCEgkKAXoYAyABKAISCQoBdxgEIAEoAio5Cg1BdXRv",
-            "UmVzZXRNb2RlEgwKCE5leHRTdGVwEAASDAoIU2FtZVN0ZXAQARIMCghEaXNh",
-            "YmxlZBACKjMKGVZpc3VhbE9ic2VydmF0aW9uRGF0YVR5cGUSCQoFVUludDgQ",
-            "ABILCgdGbG9hdDMyEAFiBnByb3RvMw=="));
+            "ChNjb21tdW5pY2F0aW9uLnByb3RvEhV1bml0eV92ZWNlbnYucHJvdG9jb2wi",
+            "6QEKEUluaXRpYWxpemVSZXF1ZXN0EhgKEHByb3RvY29sX3ZlcnNpb24YBiAB",
+            "KA0SPQoPYXV0b19yZXNldF9tb2RlGAEgASgOMiQudW5pdHlfdmVjZW52LnBy",
+            "b3RvY29sLkF1dG9SZXNldE1vZGUSEAoIbnVtX2VudnMYAiABKAUSPwoKcGFy",
+            "YW1ldGVycxgDIAMoCzIrLnVuaXR5X3ZlY2Vudi5wcm90b2NvbC5FbnZpcm9u",
+            "bWVudFBhcmFtZXRlchISCgpzY2VuZV9uYW1lGAQgASgJEhQKDHJlbG9hZF9z",
+            "Y2VuZRgFIAEoCCLUAgoSSW5pdGlhbGl6ZVJlc3BvbnNlEhgKEHByb3RvY29s",
+            "X3ZlcnNpb24YBiABKA0SPgoYc2luZ2xlX29ic2VydmF0aW9uX3NwYWNlGAEg",
+            "AygLMhwudW5pdHlfdmVjZW52LnByb3RvY29sLlNwYWNlEjkKE3NpbmdsZV9h",
+            "Y3Rpb25fc3BhY2UYAiADKAsyHC51bml0eV92ZWNlbnYucHJvdG9jb2wuU3Bh",
+            "Y2USEAoIbnVtX2VudnMYAyABKAUSVgofc2luZ2xlX3Zpc3VhbF9vYnNlcnZh",
+            "dGlvbl9zcGFjZRgEIAMoCzItLnVuaXR5X3ZlY2Vudi5wcm90b2NvbC5WaXN1",
+            "YWxPYnNlcnZhdGlvblNwYWNlEj8KCnBhcmFtZXRlcnMYBSADKAsyKy51bml0",
+            "eV92ZWNlbnYucHJvdG9jb2wuRW52aXJvbm1lbnRQYXJhbWV0ZXIicAoURW52",
+            "aXJvbm1lbnRQYXJhbWV0ZXISCwoDa2V5GAEgASgJEhYKDHN0cmluZ192YWx1",
+            "ZRgCIAEoCUgAEhUKC2Zsb2F0X3ZhbHVlGAMgASgCSAASEwoJaW50X3ZhbHVl",
+            "GAQgASgFSABCBwoFdmFsdWUigAEKBVNwYWNlEgwKBG5hbWUYASABKAkSFwoP",
+            "Y29udGludW91c19zaXplGAIgASgFEjgKEWNvbnRpbnVvdXNfcmFuZ2VzGAMg",
+            "AygLMh0udW5pdHlfdmVjZW52LnByb3RvY29sLk1pbk1heBIWCg5kaXNjcmV0",
+            "ZV9zaXplcxgEIAMoBSI9CgZNaW5NYXgSDQoFaW5kZXgYASABKAUSEQoJbWlu",
+            "X3ZhbHVlGAIgASgCEhEKCW1heF92YWx1ZRgDIAEoAiJjCgxSZXNldFJlcXVl",
+            "c3QSPQoNZW52c190b19yZXNldBgBIAMoCzImLnVuaXR5X3ZlY2Vudi5wcm90",
+            "b2NvbC5SZXNldFBhcmFtZXRlcnMSFAoMcmVsb2FkX3NjZW5lGAIgASgIIlAK",
+            "D1Jlc2V0UGFyYW1ldGVycxINCgVpbmRleBgBIAEoBRISCgpjb250aW51b3Vz",
+            "GAIgAygCEhEKBHNlZWQYAyABKAVIAIgBAUIHCgVfc2VlZCLQAQoLU3RlcFJl",
+            "cXVlc3QSLgoHYWN0aW9ucxgBIAMoCzIdLnVuaXR5X3ZlY2Vudi5wcm90b2Nv",
+            "bC5BY3Rpb24SGgoNcGh5c2ljc19zdGVwcxgCIAEoBUgAiAEBEhcKCnRpbWVf",
+            "c2NhbGUYAyABKAJIAYgBARInCh9hcHBseV9hY3Rpb25fZXZlcnlfcGh5c2lj",
+            "c19zdGVwGAQgASgIEhIKCnVpX3N0cmluZ3MYBSADKAlCEAoOX3BoeXNpY3Nf",
+            "c3RlcHNCDQoLX3RpbWVfc2NhbGUiNAoGQWN0aW9uEhIKCmNvbnRpbnVvdXMY",
+            "AiADKAISEAoIZGlzY3JldGUYAyADKAVKBAgBEAIilQEKFlZpc3VhbE9ic2Vy",
+            "dmF0aW9uU3BhY2USDAoEbmFtZRgBIAEoCRINCgVzaGFwZRgCIAMoBRJDCglk",
+            "YXRhX3R5cGUYAyABKA4yMC51bml0eV92ZWNlbnYucHJvdG9jb2wuVmlzdWFs",
+            "T2JzZXJ2YXRpb25EYXRhVHlwZRILCgNsb3cYBCABKAISDAoEaGlnaBgFIAEo",
+            "AiI2ChhCYXRjaGVkVmlzdWFsT2JzZXJ2YXRpb24SDAoEbmFtZRgBIAEoCRIM",
+            "CgRkYXRhGAIgASgMIsUBChJCYXRjaGVkT2JzZXJ2YXRpb24SEAoIbnVtX2Vu",
+            "dnMYASABKAUSFwoPY29udGludW91c19zaXplGAIgASgFEhUKDWRpc2NyZXRl",
+            "X3NpemUYAyABKAUSFgoOY29udGludW91c19mMzIYBCABKAwSFAoMZGlzY3Jl",
+            "dGVfaTMyGAUgASgMEj8KBnZpc3VhbBgGIAMoCzIvLnVuaXR5X3ZlY2Vudi5w",
+            "cm90b2NvbC5CYXRjaGVkVmlzdWFsT2JzZXJ2YXRpb24i3gIKEUJhdGNoZWRD",
+            "dXN0b21JbmZvEgwKBGtleXMYASADKAkSEgoKdmFsdWVzX2YzMhgCIAEoDBIP",
+            "CgdwcmVzZW50GAMgASgMEhAKCGtleXNfaTMyGAQgAygJEhIKCnZhbHVlc19p",
+            "MzIYBSABKAwSEwoLcHJlc2VudF9pMzIYBiABKAwSEQoJa2V5c19ib29sGAcg",
+            "AygJEhMKC3ZhbHVlc19ib29sGAggASgMEhQKDHByZXNlbnRfYm9vbBgJIAEo",
+            "DBIUCgxrZXlzX3ZlY3RvcjMYCiADKAkSGgoSdmFsdWVzX3ZlY3RvcjNfZjMy",
+            "GAsgASgMEhcKD3ByZXNlbnRfdmVjdG9yMxgMIAEoDBIXCg9rZXlzX3F1YXRl",
+            "cm5pb24YDSADKAkSHQoVdmFsdWVzX3F1YXRlcm5pb25fZjMyGA4gASgMEhoK",
+            "EnByZXNlbnRfcXVhdGVybmlvbhgPIAEoDCJYChBCYXRjaGVkRmluYWxJbmZv",
+            "EkQKEWZpbmFsX29ic2VydmF0aW9uGAEgASgLMikudW5pdHlfdmVjZW52LnBy",
+            "b3RvY29sLkJhdGNoZWRPYnNlcnZhdGlvbiKlAQoNUmVzZXRSZXNwb25zZRI+",
+            "CgtvYnNlcnZhdGlvbhgBIAEoCzIpLnVuaXR5X3ZlY2Vudi5wcm90b2NvbC5C",
+            "YXRjaGVkT2JzZXJ2YXRpb24SGgoSY3VzdG9tX2luZGljZXNfaTMyGAIgASgM",
+            "EjgKBmN1c3RvbRgDIAEoCzIoLnVuaXR5X3ZlY2Vudi5wcm90b2NvbC5CYXRj",
+            "aGVkQ3VzdG9tSW5mbyKzAgoMU3RlcFJlc3BvbnNlEj4KC29ic2VydmF0aW9u",
+            "GAEgASgLMikudW5pdHlfdmVjZW52LnByb3RvY29sLkJhdGNoZWRPYnNlcnZh",
+            "dGlvbhITCgtyZXdhcmRzX2YzMhgCIAEoDBINCgVkb25lcxgDIAEoDBIRCgl0",
+            "cnVuY2F0ZXMYBCABKAwSGgoSY3VzdG9tX2luZGljZXNfaTMyGAUgASgMEjgK",
+            "BmN1c3RvbRgGIAEoCzIoLnVuaXR5X3ZlY2Vudi5wcm90b2NvbC5CYXRjaGVk",
+            "Q3VzdG9tSW5mbxIZChFmaW5hbF9pbmRpY2VzX2kzMhgHIAEoDBI7CgpmaW5h",
+            "bF9pbmZvGAggASgLMicudW5pdHlfdmVjZW52LnByb3RvY29sLkJhdGNoZWRG",
+            "aW5hbEluZm8qUQoPUHJvdG9jb2xWZXJzaW9uEiAKHFBST1RPQ09MX1ZFUlNJ",
+            "T05fVU5TUEVDSUZJRUQQABIcChhQUk9UT0NPTF9WRVJTSU9OX0NVUlJFTlQQ",
+            "ASprCg1BdXRvUmVzZXRNb2RlEh0KGUFVVE9fUkVTRVRfTU9ERV9ORVhUX1NU",
+            "RVAQABIdChlBVVRPX1JFU0VUX01PREVfU0FNRV9TVEVQEAESHAoYQVVUT19S",
+            "RVNFVF9NT0RFX0RJU0FCTEVEEAIqbQoZVmlzdWFsT2JzZXJ2YXRpb25EYXRh",
+            "VHlwZRImCiJWSVNVQUxfT0JTRVJWQVRJT05fREFUQV9UWVBFX1VJTlQ4EAAS",
+            "KAokVklTVUFMX09CU0VSVkFUSU9OX0RBVEFfVFlQRV9GTE9BVDMyEAEykAIK",
+            "BlZlY0VudhJhCgpJbml0aWFsaXplEigudW5pdHlfdmVjZW52LnByb3RvY29s",
+            "LkluaXRpYWxpemVSZXF1ZXN0GikudW5pdHlfdmVjZW52LnByb3RvY29sLklu",
+            "aXRpYWxpemVSZXNwb25zZRJSCgVSZXNldBIjLnVuaXR5X3ZlY2Vudi5wcm90",
+            "b2NvbC5SZXNldFJlcXVlc3QaJC51bml0eV92ZWNlbnYucHJvdG9jb2wuUmVz",
+            "ZXRSZXNwb25zZRJPCgRTdGVwEiIudW5pdHlfdmVjZW52LnByb3RvY29sLlN0",
+            "ZXBSZXF1ZXN0GiMudW5pdHlfdmVjZW52LnByb3RvY29sLlN0ZXBSZXNwb25z",
+            "ZUIoqgIlU2NyaXB0cy5WZWNFbnYuUHJvdG9jb2wuUHJvdG9idWYuV2lyZWIG",
+            "cHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::ExternalCommunication.AutoResetMode), typeof(global::ExternalCommunication.VisualObservationDataType), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.InitializeEnvironments), global::ExternalCommunication.InitializeEnvironments.Parser, new[]{ "AutoResetMode", "RequestedNumberOfEnvs", "Parameters", "SceneName", "ReloadScene" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.EnvironmentDescription), global::ExternalCommunication.EnvironmentDescription.Parser, new[]{ "SingleObservationSpace", "SingleActionSpace", "TrueNumberOfEnvs", "SingleVisualObservationSpace", "Parameters" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.EnvironmentParameter), global::ExternalCommunication.EnvironmentParameter.Parser, new[]{ "Key", "StringValue", "FloatValue", "IntValue" }, new[]{ "Value" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Space), global::ExternalCommunication.Space.Parser, new[]{ "Name", "ContinuousSize", "ContinuousRange", "DiscreteSize" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.MinMax), global::ExternalCommunication.MinMax.Parser, new[]{ "Index", "MinValue", "MaxValue" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Reset), global::ExternalCommunication.Reset.Parser, new[]{ "EnvsToReset", "ReloadScene" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.ResetParameters), global::ExternalCommunication.ResetParameters.Parser, new[]{ "Index", "Continuous", "Seed" }, new[]{ "Seed" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Step), global::ExternalCommunication.Step.Parser, new[]{ "Actions", "StepCount", "TimeScale", "ApplyActionEveryPhysicsStep", "UiStrings" }, new[]{ "StepCount", "TimeScale" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Action), global::ExternalCommunication.Action.Parser, new[]{ "AgentIndex", "Continuous", "Discrete" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Observation), global::ExternalCommunication.Observation.Parser, new[]{ "Index", "Continuous", "Discrete" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.VisualObservationSpace), global::ExternalCommunication.VisualObservationSpace.Parser, new[]{ "Name", "Shape", "DataType", "Low", "High" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.BatchedVisualObservation), global::ExternalCommunication.BatchedVisualObservation.Parser, new[]{ "Name", "Data" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.BatchedObservation), global::ExternalCommunication.BatchedObservation.Parser, new[]{ "NumEnvs", "ContinuousSize", "DiscreteSize", "ContinuousF32", "DiscreteI32", "Visual" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.BatchedCustomInfo), global::ExternalCommunication.BatchedCustomInfo.Parser, new[]{ "Keys", "ValuesF32", "Present", "KeysI32", "ValuesI32", "PresentI32", "KeysBool", "ValuesBool", "PresentBool", "KeysVector3", "ValuesVector3F32", "PresentVector3", "KeysQuaternion", "ValuesQuaternionF32", "PresentQuaternion" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.BatchedFinalInfo), global::ExternalCommunication.BatchedFinalInfo.Parser, new[]{ "FinalObservation" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.BatchedStepResults), global::ExternalCommunication.BatchedStepResults.Parser, new[]{ "Observation", "RewardsF32", "Dones", "Truncates", "CustomIndicesI32", "Custom", "FinalIndicesI32", "FinalInfo" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.BatchedResetResults), global::ExternalCommunication.BatchedResetResults.Parser, new[]{ "Observation", "CustomIndicesI32", "Custom" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Screenshot), global::ExternalCommunication.Screenshot.Parser, new[]{ "Camera" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Transform), global::ExternalCommunication.Transform.Parser, new[]{ "Position", "Euler", "Orientation" }, new[]{ "Euler", "Orientation" }, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Vector3), global::ExternalCommunication.Vector3.Parser, new[]{ "X", "Y", "Z" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::ExternalCommunication.Quaternion), global::ExternalCommunication.Quaternion.Parser, new[]{ "X", "Y", "Z", "W" }, null, null, null, null)
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.ProtocolVersion), typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode), typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType), }, null, new pbr::GeneratedClrTypeInfo[] {
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.InitializeRequest), global::Scripts.VecEnv.Protocol.Protobuf.Wire.InitializeRequest.Parser, new[]{ "ProtocolVersion", "AutoResetMode", "NumEnvs", "Parameters", "SceneName", "ReloadScene" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.InitializeResponse), global::Scripts.VecEnv.Protocol.Protobuf.Wire.InitializeResponse.Parser, new[]{ "ProtocolVersion", "SingleObservationSpace", "SingleActionSpace", "NumEnvs", "SingleVisualObservationSpace", "Parameters" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter), global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter.Parser, new[]{ "Key", "StringValue", "FloatValue", "IntValue" }, new[]{ "Value" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space), global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space.Parser, new[]{ "Name", "ContinuousSize", "ContinuousRanges", "DiscreteSizes" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.MinMax), global::Scripts.VecEnv.Protocol.Protobuf.Wire.MinMax.Parser, new[]{ "Index", "MinValue", "MaxValue" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetRequest), global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetRequest.Parser, new[]{ "EnvsToReset", "ReloadScene" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetParameters), global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetParameters.Parser, new[]{ "Index", "Continuous", "Seed" }, new[]{ "Seed" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.StepRequest), global::Scripts.VecEnv.Protocol.Protobuf.Wire.StepRequest.Parser, new[]{ "Actions", "PhysicsSteps", "TimeScale", "ApplyActionEveryPhysicsStep", "UiStrings" }, new[]{ "PhysicsSteps", "TimeScale" }, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.Action), global::Scripts.VecEnv.Protocol.Protobuf.Wire.Action.Parser, new[]{ "Continuous", "Discrete" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationSpace), global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationSpace.Parser, new[]{ "Name", "Shape", "DataType", "Low", "High" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedVisualObservation), global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedVisualObservation.Parser, new[]{ "Name", "Data" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation), global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation.Parser, new[]{ "NumEnvs", "ContinuousSize", "DiscreteSize", "ContinuousF32", "DiscreteI32", "Visual" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo), global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo.Parser, new[]{ "Keys", "ValuesF32", "Present", "KeysI32", "ValuesI32", "PresentI32", "KeysBool", "ValuesBool", "PresentBool", "KeysVector3", "ValuesVector3F32", "PresentVector3", "KeysQuaternion", "ValuesQuaternionF32", "PresentQuaternion" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedFinalInfo), global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedFinalInfo.Parser, new[]{ "FinalObservation" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetResponse), global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetResponse.Parser, new[]{ "Observation", "CustomIndicesI32", "Custom" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Scripts.VecEnv.Protocol.Protobuf.Wire.StepResponse), global::Scripts.VecEnv.Protocol.Protobuf.Wire.StepResponse.Parser, new[]{ "Observation", "RewardsF32", "Dones", "Truncates", "CustomIndicesI32", "Custom", "FinalIndicesI32", "FinalInfo" }, null, null, null, null)
           }));
     }
     #endregion
 
   }
   #region Enums
+  /// <summary>
+  /// Bump CURRENT on any change an older peer cannot read; both sides refuse a mismatch at Initialize.
+  /// </summary>
+  public enum ProtocolVersion {
+    [pbr::OriginalName("PROTOCOL_VERSION_UNSPECIFIED")] Unspecified = 0,
+    [pbr::OriginalName("PROTOCOL_VERSION_CURRENT")] Current = 1,
+  }
+
   public enum AutoResetMode {
-    [pbr::OriginalName("NextStep")] NextStep = 0,
-    [pbr::OriginalName("SameStep")] SameStep = 1,
-    [pbr::OriginalName("Disabled")] Disabled = 2,
+    [pbr::OriginalName("AUTO_RESET_MODE_NEXT_STEP")] NextStep = 0,
+    [pbr::OriginalName("AUTO_RESET_MODE_SAME_STEP")] SameStep = 1,
+    [pbr::OriginalName("AUTO_RESET_MODE_DISABLED")] Disabled = 2,
   }
 
   public enum VisualObservationDataType {
-    [pbr::OriginalName("UInt8")] Uint8 = 0,
-    [pbr::OriginalName("Float32")] Float32 = 1,
+    [pbr::OriginalName("VISUAL_OBSERVATION_DATA_TYPE_UINT8")] Uint8 = 0,
+    [pbr::OriginalName("VISUAL_OBSERVATION_DATA_TYPE_FLOAT32")] Float32 = 1,
   }
 
   #endregion
 
   #region Messages
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class InitializeEnvironments : pb::IMessage<InitializeEnvironments>
+  public sealed partial class InitializeRequest : pb::IMessage<InitializeRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<InitializeEnvironments> _parser = new pb::MessageParser<InitializeEnvironments>(() => new InitializeEnvironments());
+    private static readonly pb::MessageParser<InitializeRequest> _parser = new pb::MessageParser<InitializeRequest>(() => new InitializeRequest());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<InitializeEnvironments> Parser { get { return _parser; } }
+    public static pb::MessageParser<InitializeRequest> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[0]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[0]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -166,7 +172,7 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public InitializeEnvironments() {
+    public InitializeRequest() {
       OnConstruction();
     }
 
@@ -174,9 +180,10 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public InitializeEnvironments(InitializeEnvironments other) : this() {
+    public InitializeRequest(InitializeRequest other) : this() {
+      protocolVersion_ = other.protocolVersion_;
       autoResetMode_ = other.autoResetMode_;
-      requestedNumberOfEnvs_ = other.requestedNumberOfEnvs_;
+      numEnvs_ = other.numEnvs_;
       parameters_ = other.parameters_.Clone();
       sceneName_ = other.sceneName_;
       reloadScene_ = other.reloadScene_;
@@ -185,46 +192,58 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public InitializeEnvironments Clone() {
-      return new InitializeEnvironments(this);
+    public InitializeRequest Clone() {
+      return new InitializeRequest(this);
     }
 
-    /// <summary>Field number for the "autoResetMode" field.</summary>
-    public const int AutoResetModeFieldNumber = 1;
-    private global::ExternalCommunication.AutoResetMode autoResetMode_ = global::ExternalCommunication.AutoResetMode.NextStep;
+    /// <summary>Field number for the "protocol_version" field.</summary>
+    public const int ProtocolVersionFieldNumber = 6;
+    private uint protocolVersion_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.AutoResetMode AutoResetMode {
+    public uint ProtocolVersion {
+      get { return protocolVersion_; }
+      set {
+        protocolVersion_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "auto_reset_mode" field.</summary>
+    public const int AutoResetModeFieldNumber = 1;
+    private global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode autoResetMode_ = global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode.NextStep;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode AutoResetMode {
       get { return autoResetMode_; }
       set {
         autoResetMode_ = value;
       }
     }
 
-    /// <summary>Field number for the "requestedNumberOfEnvs" field.</summary>
-    public const int RequestedNumberOfEnvsFieldNumber = 2;
-    private int requestedNumberOfEnvs_;
+    /// <summary>Field number for the "num_envs" field.</summary>
+    public const int NumEnvsFieldNumber = 2;
+    private int numEnvs_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int RequestedNumberOfEnvs {
-      get { return requestedNumberOfEnvs_; }
+    public int NumEnvs {
+      get { return numEnvs_; }
       set {
-        requestedNumberOfEnvs_ = value;
+        numEnvs_ = value;
       }
     }
 
     /// <summary>Field number for the "parameters" field.</summary>
     public const int ParametersFieldNumber = 3;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.EnvironmentParameter> _repeated_parameters_codec
-        = pb::FieldCodec.ForMessage(26, global::ExternalCommunication.EnvironmentParameter.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.EnvironmentParameter> parameters_ = new pbc::RepeatedField<global::ExternalCommunication.EnvironmentParameter>();
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter> _repeated_parameters_codec
+        = pb::FieldCodec.ForMessage(26, global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter> parameters_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.EnvironmentParameter> Parameters {
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter> Parameters {
       get { return parameters_; }
     }
 
-    /// <summary>Field number for the "sceneName" field.</summary>
+    /// <summary>Field number for the "scene_name" field.</summary>
     public const int SceneNameFieldNumber = 4;
     private string sceneName_ = "";
     /// <summary>
@@ -239,11 +258,11 @@ namespace ExternalCommunication {
       }
     }
 
-    /// <summary>Field number for the "reloadScene" field.</summary>
+    /// <summary>Field number for the "reload_scene" field.</summary>
     public const int ReloadSceneFieldNumber = 5;
     private bool reloadScene_;
     /// <summary>
-    /// Reload the scene even when sceneName is unchanged.
+    /// Reload the scene even when scene_name is unchanged.
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
@@ -257,20 +276,21 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as InitializeEnvironments);
+      return Equals(other as InitializeRequest);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(InitializeEnvironments other) {
+    public bool Equals(InitializeRequest other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
+      if (ProtocolVersion != other.ProtocolVersion) return false;
       if (AutoResetMode != other.AutoResetMode) return false;
-      if (RequestedNumberOfEnvs != other.RequestedNumberOfEnvs) return false;
+      if (NumEnvs != other.NumEnvs) return false;
       if(!parameters_.Equals(other.parameters_)) return false;
       if (SceneName != other.SceneName) return false;
       if (ReloadScene != other.ReloadScene) return false;
@@ -281,8 +301,9 @@ namespace ExternalCommunication {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (AutoResetMode != global::ExternalCommunication.AutoResetMode.NextStep) hash ^= AutoResetMode.GetHashCode();
-      if (RequestedNumberOfEnvs != 0) hash ^= RequestedNumberOfEnvs.GetHashCode();
+      if (ProtocolVersion != 0) hash ^= ProtocolVersion.GetHashCode();
+      if (AutoResetMode != global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode.NextStep) hash ^= AutoResetMode.GetHashCode();
+      if (NumEnvs != 0) hash ^= NumEnvs.GetHashCode();
       hash ^= parameters_.GetHashCode();
       if (SceneName.Length != 0) hash ^= SceneName.GetHashCode();
       if (ReloadScene != false) hash ^= ReloadScene.GetHashCode();
@@ -304,13 +325,13 @@ namespace ExternalCommunication {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (AutoResetMode != global::ExternalCommunication.AutoResetMode.NextStep) {
+      if (AutoResetMode != global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode.NextStep) {
         output.WriteRawTag(8);
         output.WriteEnum((int) AutoResetMode);
       }
-      if (RequestedNumberOfEnvs != 0) {
+      if (NumEnvs != 0) {
         output.WriteRawTag(16);
-        output.WriteInt32(RequestedNumberOfEnvs);
+        output.WriteInt32(NumEnvs);
       }
       parameters_.WriteTo(output, _repeated_parameters_codec);
       if (SceneName.Length != 0) {
@@ -320,6 +341,10 @@ namespace ExternalCommunication {
       if (ReloadScene != false) {
         output.WriteRawTag(40);
         output.WriteBool(ReloadScene);
+      }
+      if (ProtocolVersion != 0) {
+        output.WriteRawTag(48);
+        output.WriteUInt32(ProtocolVersion);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
@@ -331,13 +356,13 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (AutoResetMode != global::ExternalCommunication.AutoResetMode.NextStep) {
+      if (AutoResetMode != global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode.NextStep) {
         output.WriteRawTag(8);
         output.WriteEnum((int) AutoResetMode);
       }
-      if (RequestedNumberOfEnvs != 0) {
+      if (NumEnvs != 0) {
         output.WriteRawTag(16);
-        output.WriteInt32(RequestedNumberOfEnvs);
+        output.WriteInt32(NumEnvs);
       }
       parameters_.WriteTo(ref output, _repeated_parameters_codec);
       if (SceneName.Length != 0) {
@@ -347,6 +372,10 @@ namespace ExternalCommunication {
       if (ReloadScene != false) {
         output.WriteRawTag(40);
         output.WriteBool(ReloadScene);
+      }
+      if (ProtocolVersion != 0) {
+        output.WriteRawTag(48);
+        output.WriteUInt32(ProtocolVersion);
       }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
@@ -358,11 +387,14 @@ namespace ExternalCommunication {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (AutoResetMode != global::ExternalCommunication.AutoResetMode.NextStep) {
+      if (ProtocolVersion != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ProtocolVersion);
+      }
+      if (AutoResetMode != global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode.NextStep) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) AutoResetMode);
       }
-      if (RequestedNumberOfEnvs != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(RequestedNumberOfEnvs);
+      if (NumEnvs != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(NumEnvs);
       }
       size += parameters_.CalculateSize(_repeated_parameters_codec);
       if (SceneName.Length != 0) {
@@ -379,15 +411,18 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(InitializeEnvironments other) {
+    public void MergeFrom(InitializeRequest other) {
       if (other == null) {
         return;
       }
-      if (other.AutoResetMode != global::ExternalCommunication.AutoResetMode.NextStep) {
+      if (other.ProtocolVersion != 0) {
+        ProtocolVersion = other.ProtocolVersion;
+      }
+      if (other.AutoResetMode != global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode.NextStep) {
         AutoResetMode = other.AutoResetMode;
       }
-      if (other.RequestedNumberOfEnvs != 0) {
-        RequestedNumberOfEnvs = other.RequestedNumberOfEnvs;
+      if (other.NumEnvs != 0) {
+        NumEnvs = other.NumEnvs;
       }
       parameters_.Add(other.parameters_);
       if (other.SceneName.Length != 0) {
@@ -416,11 +451,11 @@ namespace ExternalCommunication {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            AutoResetMode = (global::ExternalCommunication.AutoResetMode) input.ReadEnum();
+            AutoResetMode = (global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode) input.ReadEnum();
             break;
           }
           case 16: {
-            RequestedNumberOfEnvs = input.ReadInt32();
+            NumEnvs = input.ReadInt32();
             break;
           }
           case 26: {
@@ -433,6 +468,10 @@ namespace ExternalCommunication {
           }
           case 40: {
             ReloadScene = input.ReadBool();
+            break;
+          }
+          case 48: {
+            ProtocolVersion = input.ReadUInt32();
             break;
           }
         }
@@ -455,11 +494,11 @@ namespace ExternalCommunication {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            AutoResetMode = (global::ExternalCommunication.AutoResetMode) input.ReadEnum();
+            AutoResetMode = (global::Scripts.VecEnv.Protocol.Protobuf.Wire.AutoResetMode) input.ReadEnum();
             break;
           }
           case 16: {
-            RequestedNumberOfEnvs = input.ReadInt32();
+            NumEnvs = input.ReadInt32();
             break;
           }
           case 26: {
@@ -474,6 +513,10 @@ namespace ExternalCommunication {
             ReloadScene = input.ReadBool();
             break;
           }
+          case 48: {
+            ProtocolVersion = input.ReadUInt32();
+            break;
+          }
         }
       }
     }
@@ -482,21 +525,21 @@ namespace ExternalCommunication {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class EnvironmentDescription : pb::IMessage<EnvironmentDescription>
+  public sealed partial class InitializeResponse : pb::IMessage<InitializeResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<EnvironmentDescription> _parser = new pb::MessageParser<EnvironmentDescription>(() => new EnvironmentDescription());
+    private static readonly pb::MessageParser<InitializeResponse> _parser = new pb::MessageParser<InitializeResponse>(() => new InitializeResponse());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<EnvironmentDescription> Parser { get { return _parser; } }
+    public static pb::MessageParser<InitializeResponse> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[1]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[1]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -507,7 +550,7 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EnvironmentDescription() {
+    public InitializeResponse() {
       OnConstruction();
     }
 
@@ -515,10 +558,11 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EnvironmentDescription(EnvironmentDescription other) : this() {
+    public InitializeResponse(InitializeResponse other) : this() {
+      protocolVersion_ = other.protocolVersion_;
       singleObservationSpace_ = other.singleObservationSpace_.Clone();
       singleActionSpace_ = other.singleActionSpace_.Clone();
-      trueNumberOfEnvs_ = other.trueNumberOfEnvs_;
+      numEnvs_ = other.numEnvs_;
       singleVisualObservationSpace_ = other.singleVisualObservationSpace_.Clone();
       parameters_ = other.parameters_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
@@ -526,84 +570,97 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public EnvironmentDescription Clone() {
-      return new EnvironmentDescription(this);
+    public InitializeResponse Clone() {
+      return new InitializeResponse(this);
     }
 
-    /// <summary>Field number for the "singleObservationSpace" field.</summary>
-    public const int SingleObservationSpaceFieldNumber = 1;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.Space> _repeated_singleObservationSpace_codec
-        = pb::FieldCodec.ForMessage(10, global::ExternalCommunication.Space.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.Space> singleObservationSpace_ = new pbc::RepeatedField<global::ExternalCommunication.Space>();
+    /// <summary>Field number for the "protocol_version" field.</summary>
+    public const int ProtocolVersionFieldNumber = 6;
+    private uint protocolVersion_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.Space> SingleObservationSpace {
-      get { return singleObservationSpace_; }
-    }
-
-    /// <summary>Field number for the "singleActionSpace" field.</summary>
-    public const int SingleActionSpaceFieldNumber = 2;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.Space> _repeated_singleActionSpace_codec
-        = pb::FieldCodec.ForMessage(18, global::ExternalCommunication.Space.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.Space> singleActionSpace_ = new pbc::RepeatedField<global::ExternalCommunication.Space>();
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.Space> SingleActionSpace {
-      get { return singleActionSpace_; }
-    }
-
-    /// <summary>Field number for the "trueNumberOfEnvs" field.</summary>
-    public const int TrueNumberOfEnvsFieldNumber = 3;
-    private int trueNumberOfEnvs_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int TrueNumberOfEnvs {
-      get { return trueNumberOfEnvs_; }
+    public uint ProtocolVersion {
+      get { return protocolVersion_; }
       set {
-        trueNumberOfEnvs_ = value;
+        protocolVersion_ = value;
       }
     }
 
-    /// <summary>Field number for the "singleVisualObservationSpace" field.</summary>
-    public const int SingleVisualObservationSpaceFieldNumber = 4;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.VisualObservationSpace> _repeated_singleVisualObservationSpace_codec
-        = pb::FieldCodec.ForMessage(34, global::ExternalCommunication.VisualObservationSpace.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.VisualObservationSpace> singleVisualObservationSpace_ = new pbc::RepeatedField<global::ExternalCommunication.VisualObservationSpace>();
+    /// <summary>Field number for the "single_observation_space" field.</summary>
+    public const int SingleObservationSpaceFieldNumber = 1;
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space> _repeated_singleObservationSpace_codec
+        = pb::FieldCodec.ForMessage(10, global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space> singleObservationSpace_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.VisualObservationSpace> SingleVisualObservationSpace {
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space> SingleObservationSpace {
+      get { return singleObservationSpace_; }
+    }
+
+    /// <summary>Field number for the "single_action_space" field.</summary>
+    public const int SingleActionSpaceFieldNumber = 2;
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space> _repeated_singleActionSpace_codec
+        = pb::FieldCodec.ForMessage(18, global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space> singleActionSpace_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Space> SingleActionSpace {
+      get { return singleActionSpace_; }
+    }
+
+    /// <summary>Field number for the "num_envs" field.</summary>
+    public const int NumEnvsFieldNumber = 3;
+    private int numEnvs_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int NumEnvs {
+      get { return numEnvs_; }
+      set {
+        numEnvs_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "single_visual_observation_space" field.</summary>
+    public const int SingleVisualObservationSpaceFieldNumber = 4;
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationSpace> _repeated_singleVisualObservationSpace_codec
+        = pb::FieldCodec.ForMessage(34, global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationSpace.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationSpace> singleVisualObservationSpace_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationSpace>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationSpace> SingleVisualObservationSpace {
       get { return singleVisualObservationSpace_; }
     }
 
     /// <summary>Field number for the "parameters" field.</summary>
     public const int ParametersFieldNumber = 5;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.EnvironmentParameter> _repeated_parameters_codec
-        = pb::FieldCodec.ForMessage(42, global::ExternalCommunication.EnvironmentParameter.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.EnvironmentParameter> parameters_ = new pbc::RepeatedField<global::ExternalCommunication.EnvironmentParameter>();
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter> _repeated_parameters_codec
+        = pb::FieldCodec.ForMessage(42, global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter> parameters_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.EnvironmentParameter> Parameters {
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.EnvironmentParameter> Parameters {
       get { return parameters_; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as EnvironmentDescription);
+      return Equals(other as InitializeResponse);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(EnvironmentDescription other) {
+    public bool Equals(InitializeResponse other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
       if (ReferenceEquals(other, this)) {
         return true;
       }
+      if (ProtocolVersion != other.ProtocolVersion) return false;
       if(!singleObservationSpace_.Equals(other.singleObservationSpace_)) return false;
       if(!singleActionSpace_.Equals(other.singleActionSpace_)) return false;
-      if (TrueNumberOfEnvs != other.TrueNumberOfEnvs) return false;
+      if (NumEnvs != other.NumEnvs) return false;
       if(!singleVisualObservationSpace_.Equals(other.singleVisualObservationSpace_)) return false;
       if(!parameters_.Equals(other.parameters_)) return false;
       return Equals(_unknownFields, other._unknownFields);
@@ -613,9 +670,10 @@ namespace ExternalCommunication {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
+      if (ProtocolVersion != 0) hash ^= ProtocolVersion.GetHashCode();
       hash ^= singleObservationSpace_.GetHashCode();
       hash ^= singleActionSpace_.GetHashCode();
-      if (TrueNumberOfEnvs != 0) hash ^= TrueNumberOfEnvs.GetHashCode();
+      if (NumEnvs != 0) hash ^= NumEnvs.GetHashCode();
       hash ^= singleVisualObservationSpace_.GetHashCode();
       hash ^= parameters_.GetHashCode();
       if (_unknownFields != null) {
@@ -638,12 +696,16 @@ namespace ExternalCommunication {
     #else
       singleObservationSpace_.WriteTo(output, _repeated_singleObservationSpace_codec);
       singleActionSpace_.WriteTo(output, _repeated_singleActionSpace_codec);
-      if (TrueNumberOfEnvs != 0) {
+      if (NumEnvs != 0) {
         output.WriteRawTag(24);
-        output.WriteInt32(TrueNumberOfEnvs);
+        output.WriteInt32(NumEnvs);
       }
       singleVisualObservationSpace_.WriteTo(output, _repeated_singleVisualObservationSpace_codec);
       parameters_.WriteTo(output, _repeated_parameters_codec);
+      if (ProtocolVersion != 0) {
+        output.WriteRawTag(48);
+        output.WriteUInt32(ProtocolVersion);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -656,12 +718,16 @@ namespace ExternalCommunication {
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
       singleObservationSpace_.WriteTo(ref output, _repeated_singleObservationSpace_codec);
       singleActionSpace_.WriteTo(ref output, _repeated_singleActionSpace_codec);
-      if (TrueNumberOfEnvs != 0) {
+      if (NumEnvs != 0) {
         output.WriteRawTag(24);
-        output.WriteInt32(TrueNumberOfEnvs);
+        output.WriteInt32(NumEnvs);
       }
       singleVisualObservationSpace_.WriteTo(ref output, _repeated_singleVisualObservationSpace_codec);
       parameters_.WriteTo(ref output, _repeated_parameters_codec);
+      if (ProtocolVersion != 0) {
+        output.WriteRawTag(48);
+        output.WriteUInt32(ProtocolVersion);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -672,10 +738,13 @@ namespace ExternalCommunication {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
+      if (ProtocolVersion != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(ProtocolVersion);
+      }
       size += singleObservationSpace_.CalculateSize(_repeated_singleObservationSpace_codec);
       size += singleActionSpace_.CalculateSize(_repeated_singleActionSpace_codec);
-      if (TrueNumberOfEnvs != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(TrueNumberOfEnvs);
+      if (NumEnvs != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(NumEnvs);
       }
       size += singleVisualObservationSpace_.CalculateSize(_repeated_singleVisualObservationSpace_codec);
       size += parameters_.CalculateSize(_repeated_parameters_codec);
@@ -687,14 +756,17 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(EnvironmentDescription other) {
+    public void MergeFrom(InitializeResponse other) {
       if (other == null) {
         return;
       }
+      if (other.ProtocolVersion != 0) {
+        ProtocolVersion = other.ProtocolVersion;
+      }
       singleObservationSpace_.Add(other.singleObservationSpace_);
       singleActionSpace_.Add(other.singleActionSpace_);
-      if (other.TrueNumberOfEnvs != 0) {
-        TrueNumberOfEnvs = other.TrueNumberOfEnvs;
+      if (other.NumEnvs != 0) {
+        NumEnvs = other.NumEnvs;
       }
       singleVisualObservationSpace_.Add(other.singleVisualObservationSpace_);
       parameters_.Add(other.parameters_);
@@ -726,7 +798,7 @@ namespace ExternalCommunication {
             break;
           }
           case 24: {
-            TrueNumberOfEnvs = input.ReadInt32();
+            NumEnvs = input.ReadInt32();
             break;
           }
           case 34: {
@@ -735,6 +807,10 @@ namespace ExternalCommunication {
           }
           case 42: {
             parameters_.AddEntriesFrom(input, _repeated_parameters_codec);
+            break;
+          }
+          case 48: {
+            ProtocolVersion = input.ReadUInt32();
             break;
           }
         }
@@ -765,7 +841,7 @@ namespace ExternalCommunication {
             break;
           }
           case 24: {
-            TrueNumberOfEnvs = input.ReadInt32();
+            NumEnvs = input.ReadInt32();
             break;
           }
           case 34: {
@@ -774,6 +850,10 @@ namespace ExternalCommunication {
           }
           case 42: {
             parameters_.AddEntriesFrom(ref input, _repeated_parameters_codec);
+            break;
+          }
+          case 48: {
+            ProtocolVersion = input.ReadUInt32();
             break;
           }
         }
@@ -798,7 +878,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[2]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[2]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1185,7 +1265,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[3]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[3]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1207,8 +1287,8 @@ namespace ExternalCommunication {
     public Space(Space other) : this() {
       name_ = other.name_;
       continuousSize_ = other.continuousSize_;
-      continuousRange_ = other.continuousRange_.Clone();
-      discreteSize_ = other.discreteSize_.Clone();
+      continuousRanges_ = other.continuousRanges_.Clone();
+      discreteSizes_ = other.discreteSizes_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1230,7 +1310,7 @@ namespace ExternalCommunication {
       }
     }
 
-    /// <summary>Field number for the "continuousSize" field.</summary>
+    /// <summary>Field number for the "continuous_size" field.</summary>
     public const int ContinuousSizeFieldNumber = 2;
     private int continuousSize_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1242,26 +1322,26 @@ namespace ExternalCommunication {
       }
     }
 
-    /// <summary>Field number for the "continuousRange" field.</summary>
-    public const int ContinuousRangeFieldNumber = 3;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.MinMax> _repeated_continuousRange_codec
-        = pb::FieldCodec.ForMessage(26, global::ExternalCommunication.MinMax.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.MinMax> continuousRange_ = new pbc::RepeatedField<global::ExternalCommunication.MinMax>();
+    /// <summary>Field number for the "continuous_ranges" field.</summary>
+    public const int ContinuousRangesFieldNumber = 3;
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.MinMax> _repeated_continuousRanges_codec
+        = pb::FieldCodec.ForMessage(26, global::Scripts.VecEnv.Protocol.Protobuf.Wire.MinMax.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.MinMax> continuousRanges_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.MinMax>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.MinMax> ContinuousRange {
-      get { return continuousRange_; }
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.MinMax> ContinuousRanges {
+      get { return continuousRanges_; }
     }
 
-    /// <summary>Field number for the "discreteSize" field.</summary>
-    public const int DiscreteSizeFieldNumber = 4;
-    private static readonly pb::FieldCodec<int> _repeated_discreteSize_codec
+    /// <summary>Field number for the "discrete_sizes" field.</summary>
+    public const int DiscreteSizesFieldNumber = 4;
+    private static readonly pb::FieldCodec<int> _repeated_discreteSizes_codec
         = pb::FieldCodec.ForInt32(34);
-    private readonly pbc::RepeatedField<int> discreteSize_ = new pbc::RepeatedField<int>();
+    private readonly pbc::RepeatedField<int> discreteSizes_ = new pbc::RepeatedField<int>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<int> DiscreteSize {
-      get { return discreteSize_; }
+    public pbc::RepeatedField<int> DiscreteSizes {
+      get { return discreteSizes_; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1281,8 +1361,8 @@ namespace ExternalCommunication {
       }
       if (Name != other.Name) return false;
       if (ContinuousSize != other.ContinuousSize) return false;
-      if(!continuousRange_.Equals(other.continuousRange_)) return false;
-      if(!discreteSize_.Equals(other.discreteSize_)) return false;
+      if(!continuousRanges_.Equals(other.continuousRanges_)) return false;
+      if(!discreteSizes_.Equals(other.discreteSizes_)) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1292,8 +1372,8 @@ namespace ExternalCommunication {
       int hash = 1;
       if (Name.Length != 0) hash ^= Name.GetHashCode();
       if (ContinuousSize != 0) hash ^= ContinuousSize.GetHashCode();
-      hash ^= continuousRange_.GetHashCode();
-      hash ^= discreteSize_.GetHashCode();
+      hash ^= continuousRanges_.GetHashCode();
+      hash ^= discreteSizes_.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1320,8 +1400,8 @@ namespace ExternalCommunication {
         output.WriteRawTag(16);
         output.WriteInt32(ContinuousSize);
       }
-      continuousRange_.WriteTo(output, _repeated_continuousRange_codec);
-      discreteSize_.WriteTo(output, _repeated_discreteSize_codec);
+      continuousRanges_.WriteTo(output, _repeated_continuousRanges_codec);
+      discreteSizes_.WriteTo(output, _repeated_discreteSizes_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1340,8 +1420,8 @@ namespace ExternalCommunication {
         output.WriteRawTag(16);
         output.WriteInt32(ContinuousSize);
       }
-      continuousRange_.WriteTo(ref output, _repeated_continuousRange_codec);
-      discreteSize_.WriteTo(ref output, _repeated_discreteSize_codec);
+      continuousRanges_.WriteTo(ref output, _repeated_continuousRanges_codec);
+      discreteSizes_.WriteTo(ref output, _repeated_discreteSizes_codec);
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1358,8 +1438,8 @@ namespace ExternalCommunication {
       if (ContinuousSize != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(ContinuousSize);
       }
-      size += continuousRange_.CalculateSize(_repeated_continuousRange_codec);
-      size += discreteSize_.CalculateSize(_repeated_discreteSize_codec);
+      size += continuousRanges_.CalculateSize(_repeated_continuousRanges_codec);
+      size += discreteSizes_.CalculateSize(_repeated_discreteSizes_codec);
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
       }
@@ -1378,8 +1458,8 @@ namespace ExternalCommunication {
       if (other.ContinuousSize != 0) {
         ContinuousSize = other.ContinuousSize;
       }
-      continuousRange_.Add(other.continuousRange_);
-      discreteSize_.Add(other.discreteSize_);
+      continuousRanges_.Add(other.continuousRanges_);
+      discreteSizes_.Add(other.discreteSizes_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
 
@@ -1408,12 +1488,12 @@ namespace ExternalCommunication {
             break;
           }
           case 26: {
-            continuousRange_.AddEntriesFrom(input, _repeated_continuousRange_codec);
+            continuousRanges_.AddEntriesFrom(input, _repeated_continuousRanges_codec);
             break;
           }
           case 34:
           case 32: {
-            discreteSize_.AddEntriesFrom(input, _repeated_discreteSize_codec);
+            discreteSizes_.AddEntriesFrom(input, _repeated_discreteSizes_codec);
             break;
           }
         }
@@ -1444,12 +1524,12 @@ namespace ExternalCommunication {
             break;
           }
           case 26: {
-            continuousRange_.AddEntriesFrom(ref input, _repeated_continuousRange_codec);
+            continuousRanges_.AddEntriesFrom(ref input, _repeated_continuousRanges_codec);
             break;
           }
           case 34:
           case 32: {
-            discreteSize_.AddEntriesFrom(ref input, _repeated_discreteSize_codec);
+            discreteSizes_.AddEntriesFrom(ref input, _repeated_discreteSizes_codec);
             break;
           }
         }
@@ -1474,7 +1554,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[4]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[4]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1518,7 +1598,7 @@ namespace ExternalCommunication {
       }
     }
 
-    /// <summary>Field number for the "minValue" field.</summary>
+    /// <summary>Field number for the "min_value" field.</summary>
     public const int MinValueFieldNumber = 2;
     private float minValue_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1530,7 +1610,7 @@ namespace ExternalCommunication {
       }
     }
 
-    /// <summary>Field number for the "maxValue" field.</summary>
+    /// <summary>Field number for the "max_value" field.</summary>
     public const int MaxValueFieldNumber = 3;
     private float maxValue_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1732,21 +1812,21 @@ namespace ExternalCommunication {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class Reset : pb::IMessage<Reset>
+  public sealed partial class ResetRequest : pb::IMessage<ResetRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<Reset> _parser = new pb::MessageParser<Reset>(() => new Reset());
+    private static readonly pb::MessageParser<ResetRequest> _parser = new pb::MessageParser<ResetRequest>(() => new ResetRequest());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<Reset> Parser { get { return _parser; } }
+    public static pb::MessageParser<ResetRequest> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[5]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[5]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1757,7 +1837,7 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Reset() {
+    public ResetRequest() {
       OnConstruction();
     }
 
@@ -1765,7 +1845,7 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Reset(Reset other) : this() {
+    public ResetRequest(ResetRequest other) : this() {
       envsToReset_ = other.envsToReset_.Clone();
       reloadScene_ = other.reloadScene_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
@@ -1773,22 +1853,22 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Reset Clone() {
-      return new Reset(this);
+    public ResetRequest Clone() {
+      return new ResetRequest(this);
     }
 
-    /// <summary>Field number for the "envsToReset" field.</summary>
+    /// <summary>Field number for the "envs_to_reset" field.</summary>
     public const int EnvsToResetFieldNumber = 1;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.ResetParameters> _repeated_envsToReset_codec
-        = pb::FieldCodec.ForMessage(10, global::ExternalCommunication.ResetParameters.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.ResetParameters> envsToReset_ = new pbc::RepeatedField<global::ExternalCommunication.ResetParameters>();
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetParameters> _repeated_envsToReset_codec
+        = pb::FieldCodec.ForMessage(10, global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetParameters.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetParameters> envsToReset_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetParameters>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.ResetParameters> EnvsToReset {
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.ResetParameters> EnvsToReset {
       get { return envsToReset_; }
     }
 
-    /// <summary>Field number for the "reloadScene" field.</summary>
+    /// <summary>Field number for the "reload_scene" field.</summary>
     public const int ReloadSceneFieldNumber = 2;
     private bool reloadScene_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1803,12 +1883,12 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as Reset);
+      return Equals(other as ResetRequest);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(Reset other) {
+    public bool Equals(ResetRequest other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -1886,7 +1966,7 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(Reset other) {
+    public void MergeFrom(ResetRequest other) {
       if (other == null) {
         return;
       }
@@ -1971,7 +2051,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[6]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[6]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2236,22 +2316,22 @@ namespace ExternalCommunication {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class Step : pb::IMessage<Step>
+  public sealed partial class StepRequest : pb::IMessage<StepRequest>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<Step> _parser = new pb::MessageParser<Step>(() => new Step());
+    private static readonly pb::MessageParser<StepRequest> _parser = new pb::MessageParser<StepRequest>(() => new StepRequest());
     private pb::UnknownFieldSet _unknownFields;
     private int _hasBits0;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<Step> Parser { get { return _parser; } }
+    public static pb::MessageParser<StepRequest> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[7]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[7]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2262,7 +2342,7 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Step() {
+    public StepRequest() {
       OnConstruction();
     }
 
@@ -2270,10 +2350,10 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Step(Step other) : this() {
+    public StepRequest(StepRequest other) : this() {
       _hasBits0 = other._hasBits0;
       actions_ = other.actions_.Clone();
-      stepCount_ = other.stepCount_;
+      physicsSteps_ = other.physicsSteps_;
       timeScale_ = other.timeScale_;
       applyActionEveryPhysicsStep_ = other.applyActionEveryPhysicsStep_;
       uiStrings_ = other.uiStrings_.Clone();
@@ -2282,49 +2362,49 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Step Clone() {
-      return new Step(this);
+    public StepRequest Clone() {
+      return new StepRequest(this);
     }
 
     /// <summary>Field number for the "actions" field.</summary>
     public const int ActionsFieldNumber = 1;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.Action> _repeated_actions_codec
-        = pb::FieldCodec.ForMessage(10, global::ExternalCommunication.Action.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.Action> actions_ = new pbc::RepeatedField<global::ExternalCommunication.Action>();
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Action> _repeated_actions_codec
+        = pb::FieldCodec.ForMessage(10, global::Scripts.VecEnv.Protocol.Protobuf.Wire.Action.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Action> actions_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Action>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.Action> Actions {
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.Action> Actions {
       get { return actions_; }
     }
 
-    /// <summary>Field number for the "stepCount" field.</summary>
-    public const int StepCountFieldNumber = 2;
-    private readonly static int StepCountDefaultValue = 0;
+    /// <summary>Field number for the "physics_steps" field.</summary>
+    public const int PhysicsStepsFieldNumber = 2;
+    private readonly static int PhysicsStepsDefaultValue = 0;
 
-    private int stepCount_;
+    private int physicsSteps_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int StepCount {
-      get { if ((_hasBits0 & 1) != 0) { return stepCount_; } else { return StepCountDefaultValue; } }
+    public int PhysicsSteps {
+      get { if ((_hasBits0 & 1) != 0) { return physicsSteps_; } else { return PhysicsStepsDefaultValue; } }
       set {
         _hasBits0 |= 1;
-        stepCount_ = value;
+        physicsSteps_ = value;
       }
     }
-    /// <summary>Gets whether the "stepCount" field is set</summary>
+    /// <summary>Gets whether the "physics_steps" field is set</summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool HasStepCount {
+    public bool HasPhysicsSteps {
       get { return (_hasBits0 & 1) != 0; }
     }
-    /// <summary>Clears the value of the "stepCount" field</summary>
+    /// <summary>Clears the value of the "physics_steps" field</summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void ClearStepCount() {
+    public void ClearPhysicsSteps() {
       _hasBits0 &= ~1;
     }
 
-    /// <summary>Field number for the "timeScale" field.</summary>
+    /// <summary>Field number for the "time_scale" field.</summary>
     public const int TimeScaleFieldNumber = 3;
     private readonly static float TimeScaleDefaultValue = 0F;
 
@@ -2338,20 +2418,20 @@ namespace ExternalCommunication {
         timeScale_ = value;
       }
     }
-    /// <summary>Gets whether the "timeScale" field is set</summary>
+    /// <summary>Gets whether the "time_scale" field is set</summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public bool HasTimeScale {
       get { return (_hasBits0 & 2) != 0; }
     }
-    /// <summary>Clears the value of the "timeScale" field</summary>
+    /// <summary>Clears the value of the "time_scale" field</summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public void ClearTimeScale() {
       _hasBits0 &= ~2;
     }
 
-    /// <summary>Field number for the "applyActionEveryPhysicsStep" field.</summary>
+    /// <summary>Field number for the "apply_action_every_physics_step" field.</summary>
     public const int ApplyActionEveryPhysicsStepFieldNumber = 4;
     private bool applyActionEveryPhysicsStep_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2363,7 +2443,7 @@ namespace ExternalCommunication {
       }
     }
 
-    /// <summary>Field number for the "uiStrings" field.</summary>
+    /// <summary>Field number for the "ui_strings" field.</summary>
     public const int UiStringsFieldNumber = 5;
     private static readonly pb::FieldCodec<string> _repeated_uiStrings_codec
         = pb::FieldCodec.ForString(42);
@@ -2377,12 +2457,12 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as Step);
+      return Equals(other as StepRequest);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(Step other) {
+    public bool Equals(StepRequest other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -2390,7 +2470,7 @@ namespace ExternalCommunication {
         return true;
       }
       if(!actions_.Equals(other.actions_)) return false;
-      if (StepCount != other.StepCount) return false;
+      if (PhysicsSteps != other.PhysicsSteps) return false;
       if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(TimeScale, other.TimeScale)) return false;
       if (ApplyActionEveryPhysicsStep != other.ApplyActionEveryPhysicsStep) return false;
       if(!uiStrings_.Equals(other.uiStrings_)) return false;
@@ -2402,7 +2482,7 @@ namespace ExternalCommunication {
     public override int GetHashCode() {
       int hash = 1;
       hash ^= actions_.GetHashCode();
-      if (HasStepCount) hash ^= StepCount.GetHashCode();
+      if (HasPhysicsSteps) hash ^= PhysicsSteps.GetHashCode();
       if (HasTimeScale) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(TimeScale);
       if (ApplyActionEveryPhysicsStep != false) hash ^= ApplyActionEveryPhysicsStep.GetHashCode();
       hash ^= uiStrings_.GetHashCode();
@@ -2425,9 +2505,9 @@ namespace ExternalCommunication {
       output.WriteRawMessage(this);
     #else
       actions_.WriteTo(output, _repeated_actions_codec);
-      if (HasStepCount) {
+      if (HasPhysicsSteps) {
         output.WriteRawTag(16);
-        output.WriteInt32(StepCount);
+        output.WriteInt32(PhysicsSteps);
       }
       if (HasTimeScale) {
         output.WriteRawTag(29);
@@ -2449,9 +2529,9 @@ namespace ExternalCommunication {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
       actions_.WriteTo(ref output, _repeated_actions_codec);
-      if (HasStepCount) {
+      if (HasPhysicsSteps) {
         output.WriteRawTag(16);
-        output.WriteInt32(StepCount);
+        output.WriteInt32(PhysicsSteps);
       }
       if (HasTimeScale) {
         output.WriteRawTag(29);
@@ -2473,8 +2553,8 @@ namespace ExternalCommunication {
     public int CalculateSize() {
       int size = 0;
       size += actions_.CalculateSize(_repeated_actions_codec);
-      if (HasStepCount) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(StepCount);
+      if (HasPhysicsSteps) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(PhysicsSteps);
       }
       if (HasTimeScale) {
         size += 1 + 4;
@@ -2491,13 +2571,13 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(Step other) {
+    public void MergeFrom(StepRequest other) {
       if (other == null) {
         return;
       }
       actions_.Add(other.actions_);
-      if (other.HasStepCount) {
-        StepCount = other.StepCount;
+      if (other.HasPhysicsSteps) {
+        PhysicsSteps = other.PhysicsSteps;
       }
       if (other.HasTimeScale) {
         TimeScale = other.TimeScale;
@@ -2530,7 +2610,7 @@ namespace ExternalCommunication {
             break;
           }
           case 16: {
-            StepCount = input.ReadInt32();
+            PhysicsSteps = input.ReadInt32();
             break;
           }
           case 29: {
@@ -2569,7 +2649,7 @@ namespace ExternalCommunication {
             break;
           }
           case 16: {
-            StepCount = input.ReadInt32();
+            PhysicsSteps = input.ReadInt32();
             break;
           }
           case 29: {
@@ -2606,7 +2686,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[8]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[8]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -2626,7 +2706,6 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public Action(Action other) : this() {
-      agentIndex_ = other.agentIndex_;
       continuous_ = other.continuous_.Clone();
       discrete_ = other.discrete_.Clone();
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
@@ -2636,18 +2715,6 @@ namespace ExternalCommunication {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public Action Clone() {
       return new Action(this);
-    }
-
-    /// <summary>Field number for the "agentIndex" field.</summary>
-    public const int AgentIndexFieldNumber = 1;
-    private int agentIndex_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int AgentIndex {
-      get { return agentIndex_; }
-      set {
-        agentIndex_ = value;
-      }
     }
 
     /// <summary>Field number for the "continuous" field.</summary>
@@ -2687,7 +2754,6 @@ namespace ExternalCommunication {
       if (ReferenceEquals(other, this)) {
         return true;
       }
-      if (AgentIndex != other.AgentIndex) return false;
       if(!continuous_.Equals(other.continuous_)) return false;
       if(!discrete_.Equals(other.discrete_)) return false;
       return Equals(_unknownFields, other._unknownFields);
@@ -2697,7 +2763,6 @@ namespace ExternalCommunication {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (AgentIndex != 0) hash ^= AgentIndex.GetHashCode();
       hash ^= continuous_.GetHashCode();
       hash ^= discrete_.GetHashCode();
       if (_unknownFields != null) {
@@ -2718,10 +2783,6 @@ namespace ExternalCommunication {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (AgentIndex != 0) {
-        output.WriteRawTag(8);
-        output.WriteInt32(AgentIndex);
-      }
       continuous_.WriteTo(output, _repeated_continuous_codec);
       discrete_.WriteTo(output, _repeated_discrete_codec);
       if (_unknownFields != null) {
@@ -2734,10 +2795,6 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (AgentIndex != 0) {
-        output.WriteRawTag(8);
-        output.WriteInt32(AgentIndex);
-      }
       continuous_.WriteTo(ref output, _repeated_continuous_codec);
       discrete_.WriteTo(ref output, _repeated_discrete_codec);
       if (_unknownFields != null) {
@@ -2750,9 +2807,6 @@ namespace ExternalCommunication {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (AgentIndex != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(AgentIndex);
-      }
       size += continuous_.CalculateSize(_repeated_continuous_codec);
       size += discrete_.CalculateSize(_repeated_discrete_codec);
       if (_unknownFields != null) {
@@ -2767,9 +2821,6 @@ namespace ExternalCommunication {
       if (other == null) {
         return;
       }
-      if (other.AgentIndex != 0) {
-        AgentIndex = other.AgentIndex;
-      }
       continuous_.Add(other.continuous_);
       discrete_.Add(other.discrete_);
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -2791,10 +2842,6 @@ namespace ExternalCommunication {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
-          case 8: {
-            AgentIndex = input.ReadInt32();
-            break;
-          }
           case 18:
           case 21: {
             continuous_.AddEntriesFrom(input, _repeated_continuous_codec);
@@ -2824,264 +2871,6 @@ namespace ExternalCommunication {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
-          case 8: {
-            AgentIndex = input.ReadInt32();
-            break;
-          }
-          case 18:
-          case 21: {
-            continuous_.AddEntriesFrom(ref input, _repeated_continuous_codec);
-            break;
-          }
-          case 26:
-          case 24: {
-            discrete_.AddEntriesFrom(ref input, _repeated_discrete_codec);
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class Observation : pb::IMessage<Observation>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<Observation> _parser = new pb::MessageParser<Observation>(() => new Observation());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<Observation> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[9]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Observation() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Observation(Observation other) : this() {
-      index_ = other.index_;
-      continuous_ = other.continuous_.Clone();
-      discrete_ = other.discrete_.Clone();
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Observation Clone() {
-      return new Observation(this);
-    }
-
-    /// <summary>Field number for the "index" field.</summary>
-    public const int IndexFieldNumber = 1;
-    private int index_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Index {
-      get { return index_; }
-      set {
-        index_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "continuous" field.</summary>
-    public const int ContinuousFieldNumber = 2;
-    private static readonly pb::FieldCodec<float> _repeated_continuous_codec
-        = pb::FieldCodec.ForFloat(18);
-    private readonly pbc::RepeatedField<float> continuous_ = new pbc::RepeatedField<float>();
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<float> Continuous {
-      get { return continuous_; }
-    }
-
-    /// <summary>Field number for the "discrete" field.</summary>
-    public const int DiscreteFieldNumber = 3;
-    private static readonly pb::FieldCodec<int> _repeated_discrete_codec
-        = pb::FieldCodec.ForInt32(26);
-    private readonly pbc::RepeatedField<int> discrete_ = new pbc::RepeatedField<int>();
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<int> Discrete {
-      get { return discrete_; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as Observation);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(Observation other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (Index != other.Index) return false;
-      if(!continuous_.Equals(other.continuous_)) return false;
-      if(!discrete_.Equals(other.discrete_)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (Index != 0) hash ^= Index.GetHashCode();
-      hash ^= continuous_.GetHashCode();
-      hash ^= discrete_.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (Index != 0) {
-        output.WriteRawTag(8);
-        output.WriteInt32(Index);
-      }
-      continuous_.WriteTo(output, _repeated_continuous_codec);
-      discrete_.WriteTo(output, _repeated_discrete_codec);
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Index != 0) {
-        output.WriteRawTag(8);
-        output.WriteInt32(Index);
-      }
-      continuous_.WriteTo(ref output, _repeated_continuous_codec);
-      discrete_.WriteTo(ref output, _repeated_discrete_codec);
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (Index != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Index);
-      }
-      size += continuous_.CalculateSize(_repeated_continuous_codec);
-      size += discrete_.CalculateSize(_repeated_discrete_codec);
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(Observation other) {
-      if (other == null) {
-        return;
-      }
-      if (other.Index != 0) {
-        Index = other.Index;
-      }
-      continuous_.Add(other.continuous_);
-      discrete_.Add(other.discrete_);
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            Index = input.ReadInt32();
-            break;
-          }
-          case 18:
-          case 21: {
-            continuous_.AddEntriesFrom(input, _repeated_continuous_codec);
-            break;
-          }
-          case 26:
-          case 24: {
-            discrete_.AddEntriesFrom(input, _repeated_discrete_codec);
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            Index = input.ReadInt32();
-            break;
-          }
           case 18:
           case 21: {
             continuous_.AddEntriesFrom(ref input, _repeated_continuous_codec);
@@ -3114,7 +2903,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[10]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[9]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3171,12 +2960,12 @@ namespace ExternalCommunication {
       get { return shape_; }
     }
 
-    /// <summary>Field number for the "dataType" field.</summary>
+    /// <summary>Field number for the "data_type" field.</summary>
     public const int DataTypeFieldNumber = 3;
-    private global::ExternalCommunication.VisualObservationDataType dataType_ = global::ExternalCommunication.VisualObservationDataType.Uint8;
+    private global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType dataType_ = global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType.Uint8;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.VisualObservationDataType DataType {
+    public global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType DataType {
       get { return dataType_; }
       set {
         dataType_ = value;
@@ -3236,7 +3025,7 @@ namespace ExternalCommunication {
       int hash = 1;
       if (Name.Length != 0) hash ^= Name.GetHashCode();
       hash ^= shape_.GetHashCode();
-      if (DataType != global::ExternalCommunication.VisualObservationDataType.Uint8) hash ^= DataType.GetHashCode();
+      if (DataType != global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType.Uint8) hash ^= DataType.GetHashCode();
       if (Low != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(Low);
       if (High != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(High);
       if (_unknownFields != null) {
@@ -3262,7 +3051,7 @@ namespace ExternalCommunication {
         output.WriteString(Name);
       }
       shape_.WriteTo(output, _repeated_shape_codec);
-      if (DataType != global::ExternalCommunication.VisualObservationDataType.Uint8) {
+      if (DataType != global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType.Uint8) {
         output.WriteRawTag(24);
         output.WriteEnum((int) DataType);
       }
@@ -3289,7 +3078,7 @@ namespace ExternalCommunication {
         output.WriteString(Name);
       }
       shape_.WriteTo(ref output, _repeated_shape_codec);
-      if (DataType != global::ExternalCommunication.VisualObservationDataType.Uint8) {
+      if (DataType != global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType.Uint8) {
         output.WriteRawTag(24);
         output.WriteEnum((int) DataType);
       }
@@ -3315,7 +3104,7 @@ namespace ExternalCommunication {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Name);
       }
       size += shape_.CalculateSize(_repeated_shape_codec);
-      if (DataType != global::ExternalCommunication.VisualObservationDataType.Uint8) {
+      if (DataType != global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType.Uint8) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) DataType);
       }
       if (Low != 0F) {
@@ -3340,7 +3129,7 @@ namespace ExternalCommunication {
         Name = other.Name;
       }
       shape_.Add(other.shape_);
-      if (other.DataType != global::ExternalCommunication.VisualObservationDataType.Uint8) {
+      if (other.DataType != global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType.Uint8) {
         DataType = other.DataType;
       }
       if (other.Low != 0F) {
@@ -3378,7 +3167,7 @@ namespace ExternalCommunication {
             break;
           }
           case 24: {
-            DataType = (global::ExternalCommunication.VisualObservationDataType) input.ReadEnum();
+            DataType = (global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType) input.ReadEnum();
             break;
           }
           case 37: {
@@ -3418,7 +3207,7 @@ namespace ExternalCommunication {
             break;
           }
           case 24: {
-            DataType = (global::ExternalCommunication.VisualObservationDataType) input.ReadEnum();
+            DataType = (global::Scripts.VecEnv.Protocol.Protobuf.Wire.VisualObservationDataType) input.ReadEnum();
             break;
           }
           case 37: {
@@ -3451,7 +3240,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[11]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[10]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3686,7 +3475,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[12]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[11]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -3783,12 +3572,12 @@ namespace ExternalCommunication {
 
     /// <summary>Field number for the "visual" field.</summary>
     public const int VisualFieldNumber = 6;
-    private static readonly pb::FieldCodec<global::ExternalCommunication.BatchedVisualObservation> _repeated_visual_codec
-        = pb::FieldCodec.ForMessage(50, global::ExternalCommunication.BatchedVisualObservation.Parser);
-    private readonly pbc::RepeatedField<global::ExternalCommunication.BatchedVisualObservation> visual_ = new pbc::RepeatedField<global::ExternalCommunication.BatchedVisualObservation>();
+    private static readonly pb::FieldCodec<global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedVisualObservation> _repeated_visual_codec
+        = pb::FieldCodec.ForMessage(50, global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedVisualObservation.Parser);
+    private readonly pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedVisualObservation> visual_ = new pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedVisualObservation>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::ExternalCommunication.BatchedVisualObservation> Visual {
+    public pbc::RepeatedField<global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedVisualObservation> Visual {
       get { return visual_; }
     }
 
@@ -4058,7 +3847,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[13]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[12]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4719,7 +4508,7 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[14]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[13]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4751,10 +4540,10 @@ namespace ExternalCommunication {
 
     /// <summary>Field number for the "final_observation" field.</summary>
     public const int FinalObservationFieldNumber = 1;
-    private global::ExternalCommunication.BatchedObservation finalObservation_;
+    private global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation finalObservation_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.BatchedObservation FinalObservation {
+    public global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation FinalObservation {
       get { return finalObservation_; }
       set {
         finalObservation_ = value;
@@ -4848,7 +4637,7 @@ namespace ExternalCommunication {
       }
       if (other.finalObservation_ != null) {
         if (finalObservation_ == null) {
-          FinalObservation = new global::ExternalCommunication.BatchedObservation();
+          FinalObservation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
         }
         FinalObservation.MergeFrom(other.FinalObservation);
       }
@@ -4873,7 +4662,7 @@ namespace ExternalCommunication {
             break;
           case 10: {
             if (finalObservation_ == null) {
-              FinalObservation = new global::ExternalCommunication.BatchedObservation();
+              FinalObservation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
             }
             input.ReadMessage(FinalObservation);
             break;
@@ -4899,7 +4688,7 @@ namespace ExternalCommunication {
             break;
           case 10: {
             if (finalObservation_ == null) {
-              FinalObservation = new global::ExternalCommunication.BatchedObservation();
+              FinalObservation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
             }
             input.ReadMessage(FinalObservation);
             break;
@@ -4912,21 +4701,21 @@ namespace ExternalCommunication {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class BatchedStepResults : pb::IMessage<BatchedStepResults>
+  public sealed partial class ResetResponse : pb::IMessage<ResetResponse>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
   #endif
   {
-    private static readonly pb::MessageParser<BatchedStepResults> _parser = new pb::MessageParser<BatchedStepResults>(() => new BatchedStepResults());
+    private static readonly pb::MessageParser<ResetResponse> _parser = new pb::MessageParser<ResetResponse>(() => new ResetResponse());
     private pb::UnknownFieldSet _unknownFields;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<BatchedStepResults> Parser { get { return _parser; } }
+    public static pb::MessageParser<ResetResponse> Parser { get { return _parser; } }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[15]; }
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[14]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -4937,7 +4726,7 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BatchedStepResults() {
+    public ResetResponse() {
       OnConstruction();
     }
 
@@ -4945,7 +4734,297 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BatchedStepResults(BatchedStepResults other) : this() {
+    public ResetResponse(ResetResponse other) : this() {
+      observation_ = other.observation_ != null ? other.observation_.Clone() : null;
+      customIndicesI32_ = other.customIndicesI32_;
+      custom_ = other.custom_ != null ? other.custom_.Clone() : null;
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public ResetResponse Clone() {
+      return new ResetResponse(this);
+    }
+
+    /// <summary>Field number for the "observation" field.</summary>
+    public const int ObservationFieldNumber = 1;
+    private global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation observation_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation Observation {
+      get { return observation_; }
+      set {
+        observation_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "custom_indices_i32" field.</summary>
+    public const int CustomIndicesI32FieldNumber = 2;
+    private pb::ByteString customIndicesI32_ = pb::ByteString.Empty;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pb::ByteString CustomIndicesI32 {
+      get { return customIndicesI32_; }
+      set {
+        customIndicesI32_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
+      }
+    }
+
+    /// <summary>Field number for the "custom" field.</summary>
+    public const int CustomFieldNumber = 3;
+    private global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo custom_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo Custom {
+      get { return custom_; }
+      set {
+        custom_ = value;
+      }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as ResetResponse);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(ResetResponse other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (!object.Equals(Observation, other.Observation)) return false;
+      if (CustomIndicesI32 != other.CustomIndicesI32) return false;
+      if (!object.Equals(Custom, other.Custom)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (observation_ != null) hash ^= Observation.GetHashCode();
+      if (CustomIndicesI32.Length != 0) hash ^= CustomIndicesI32.GetHashCode();
+      if (custom_ != null) hash ^= Custom.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (observation_ != null) {
+        output.WriteRawTag(10);
+        output.WriteMessage(Observation);
+      }
+      if (CustomIndicesI32.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteBytes(CustomIndicesI32);
+      }
+      if (custom_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(Custom);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (observation_ != null) {
+        output.WriteRawTag(10);
+        output.WriteMessage(Observation);
+      }
+      if (CustomIndicesI32.Length != 0) {
+        output.WriteRawTag(18);
+        output.WriteBytes(CustomIndicesI32);
+      }
+      if (custom_ != null) {
+        output.WriteRawTag(26);
+        output.WriteMessage(Custom);
+      }
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (observation_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Observation);
+      }
+      if (CustomIndicesI32.Length != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeBytesSize(CustomIndicesI32);
+      }
+      if (custom_ != null) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Custom);
+      }
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(ResetResponse other) {
+      if (other == null) {
+        return;
+      }
+      if (other.observation_ != null) {
+        if (observation_ == null) {
+          Observation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
+        }
+        Observation.MergeFrom(other.Observation);
+      }
+      if (other.CustomIndicesI32.Length != 0) {
+        CustomIndicesI32 = other.CustomIndicesI32;
+      }
+      if (other.custom_ != null) {
+        if (custom_ == null) {
+          Custom = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo();
+        }
+        Custom.MergeFrom(other.Custom);
+      }
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 10: {
+            if (observation_ == null) {
+              Observation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
+            }
+            input.ReadMessage(Observation);
+            break;
+          }
+          case 18: {
+            CustomIndicesI32 = input.ReadBytes();
+            break;
+          }
+          case 26: {
+            if (custom_ == null) {
+              Custom = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo();
+            }
+            input.ReadMessage(Custom);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 10: {
+            if (observation_ == null) {
+              Observation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
+            }
+            input.ReadMessage(Observation);
+            break;
+          }
+          case 18: {
+            CustomIndicesI32 = input.ReadBytes();
+            break;
+          }
+          case 26: {
+            if (custom_ == null) {
+              Custom = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo();
+            }
+            input.ReadMessage(Custom);
+            break;
+          }
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class StepResponse : pb::IMessage<StepResponse>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<StepResponse> _parser = new pb::MessageParser<StepResponse>(() => new StepResponse());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<StepResponse> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::Scripts.VecEnv.Protocol.Protobuf.Wire.CommunicationReflection.Descriptor.MessageTypes[15]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StepResponse() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public StepResponse(StepResponse other) : this() {
       observation_ = other.observation_ != null ? other.observation_.Clone() : null;
       rewardsF32_ = other.rewardsF32_;
       dones_ = other.dones_;
@@ -4959,16 +5038,16 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BatchedStepResults Clone() {
-      return new BatchedStepResults(this);
+    public StepResponse Clone() {
+      return new StepResponse(this);
     }
 
     /// <summary>Field number for the "observation" field.</summary>
     public const int ObservationFieldNumber = 1;
-    private global::ExternalCommunication.BatchedObservation observation_;
+    private global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation observation_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.BatchedObservation Observation {
+    public global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation Observation {
       get { return observation_; }
       set {
         observation_ = value;
@@ -5025,10 +5104,10 @@ namespace ExternalCommunication {
 
     /// <summary>Field number for the "custom" field.</summary>
     public const int CustomFieldNumber = 6;
-    private global::ExternalCommunication.BatchedCustomInfo custom_;
+    private global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo custom_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.BatchedCustomInfo Custom {
+    public global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo Custom {
       get { return custom_; }
       set {
         custom_ = value;
@@ -5049,10 +5128,10 @@ namespace ExternalCommunication {
 
     /// <summary>Field number for the "final_info" field.</summary>
     public const int FinalInfoFieldNumber = 8;
-    private global::ExternalCommunication.BatchedFinalInfo finalInfo_;
+    private global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedFinalInfo finalInfo_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.BatchedFinalInfo FinalInfo {
+    public global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedFinalInfo FinalInfo {
       get { return finalInfo_; }
       set {
         finalInfo_ = value;
@@ -5062,12 +5141,12 @@ namespace ExternalCommunication {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
-      return Equals(other as BatchedStepResults);
+      return Equals(other as StepResponse);
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(BatchedStepResults other) {
+    public bool Equals(StepResponse other) {
       if (ReferenceEquals(other, null)) {
         return false;
       }
@@ -5231,13 +5310,13 @@ namespace ExternalCommunication {
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(BatchedStepResults other) {
+    public void MergeFrom(StepResponse other) {
       if (other == null) {
         return;
       }
       if (other.observation_ != null) {
         if (observation_ == null) {
-          Observation = new global::ExternalCommunication.BatchedObservation();
+          Observation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
         }
         Observation.MergeFrom(other.Observation);
       }
@@ -5255,7 +5334,7 @@ namespace ExternalCommunication {
       }
       if (other.custom_ != null) {
         if (custom_ == null) {
-          Custom = new global::ExternalCommunication.BatchedCustomInfo();
+          Custom = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo();
         }
         Custom.MergeFrom(other.Custom);
       }
@@ -5264,7 +5343,7 @@ namespace ExternalCommunication {
       }
       if (other.finalInfo_ != null) {
         if (finalInfo_ == null) {
-          FinalInfo = new global::ExternalCommunication.BatchedFinalInfo();
+          FinalInfo = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedFinalInfo();
         }
         FinalInfo.MergeFrom(other.FinalInfo);
       }
@@ -5289,7 +5368,7 @@ namespace ExternalCommunication {
             break;
           case 10: {
             if (observation_ == null) {
-              Observation = new global::ExternalCommunication.BatchedObservation();
+              Observation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
             }
             input.ReadMessage(Observation);
             break;
@@ -5312,7 +5391,7 @@ namespace ExternalCommunication {
           }
           case 50: {
             if (custom_ == null) {
-              Custom = new global::ExternalCommunication.BatchedCustomInfo();
+              Custom = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo();
             }
             input.ReadMessage(Custom);
             break;
@@ -5323,7 +5402,7 @@ namespace ExternalCommunication {
           }
           case 66: {
             if (finalInfo_ == null) {
-              FinalInfo = new global::ExternalCommunication.BatchedFinalInfo();
+              FinalInfo = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedFinalInfo();
             }
             input.ReadMessage(FinalInfo);
             break;
@@ -5349,7 +5428,7 @@ namespace ExternalCommunication {
             break;
           case 10: {
             if (observation_ == null) {
-              Observation = new global::ExternalCommunication.BatchedObservation();
+              Observation = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedObservation();
             }
             input.ReadMessage(Observation);
             break;
@@ -5372,7 +5451,7 @@ namespace ExternalCommunication {
           }
           case 50: {
             if (custom_ == null) {
-              Custom = new global::ExternalCommunication.BatchedCustomInfo();
+              Custom = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedCustomInfo();
             }
             input.ReadMessage(Custom);
             break;
@@ -5383,1386 +5462,9 @@ namespace ExternalCommunication {
           }
           case 66: {
             if (finalInfo_ == null) {
-              FinalInfo = new global::ExternalCommunication.BatchedFinalInfo();
+              FinalInfo = new global::Scripts.VecEnv.Protocol.Protobuf.Wire.BatchedFinalInfo();
             }
             input.ReadMessage(FinalInfo);
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class BatchedResetResults : pb::IMessage<BatchedResetResults>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<BatchedResetResults> _parser = new pb::MessageParser<BatchedResetResults>(() => new BatchedResetResults());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<BatchedResetResults> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[16]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BatchedResetResults() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BatchedResetResults(BatchedResetResults other) : this() {
-      observation_ = other.observation_ != null ? other.observation_.Clone() : null;
-      customIndicesI32_ = other.customIndicesI32_;
-      custom_ = other.custom_ != null ? other.custom_.Clone() : null;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public BatchedResetResults Clone() {
-      return new BatchedResetResults(this);
-    }
-
-    /// <summary>Field number for the "observation" field.</summary>
-    public const int ObservationFieldNumber = 1;
-    private global::ExternalCommunication.BatchedObservation observation_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.BatchedObservation Observation {
-      get { return observation_; }
-      set {
-        observation_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "custom_indices_i32" field.</summary>
-    public const int CustomIndicesI32FieldNumber = 2;
-    private pb::ByteString customIndicesI32_ = pb::ByteString.Empty;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pb::ByteString CustomIndicesI32 {
-      get { return customIndicesI32_; }
-      set {
-        customIndicesI32_ = pb::ProtoPreconditions.CheckNotNull(value, "value");
-      }
-    }
-
-    /// <summary>Field number for the "custom" field.</summary>
-    public const int CustomFieldNumber = 3;
-    private global::ExternalCommunication.BatchedCustomInfo custom_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.BatchedCustomInfo Custom {
-      get { return custom_; }
-      set {
-        custom_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as BatchedResetResults);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(BatchedResetResults other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (!object.Equals(Observation, other.Observation)) return false;
-      if (CustomIndicesI32 != other.CustomIndicesI32) return false;
-      if (!object.Equals(Custom, other.Custom)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (observation_ != null) hash ^= Observation.GetHashCode();
-      if (CustomIndicesI32.Length != 0) hash ^= CustomIndicesI32.GetHashCode();
-      if (custom_ != null) hash ^= Custom.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (observation_ != null) {
-        output.WriteRawTag(10);
-        output.WriteMessage(Observation);
-      }
-      if (CustomIndicesI32.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteBytes(CustomIndicesI32);
-      }
-      if (custom_ != null) {
-        output.WriteRawTag(26);
-        output.WriteMessage(Custom);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (observation_ != null) {
-        output.WriteRawTag(10);
-        output.WriteMessage(Observation);
-      }
-      if (CustomIndicesI32.Length != 0) {
-        output.WriteRawTag(18);
-        output.WriteBytes(CustomIndicesI32);
-      }
-      if (custom_ != null) {
-        output.WriteRawTag(26);
-        output.WriteMessage(Custom);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (observation_ != null) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Observation);
-      }
-      if (CustomIndicesI32.Length != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeBytesSize(CustomIndicesI32);
-      }
-      if (custom_ != null) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Custom);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(BatchedResetResults other) {
-      if (other == null) {
-        return;
-      }
-      if (other.observation_ != null) {
-        if (observation_ == null) {
-          Observation = new global::ExternalCommunication.BatchedObservation();
-        }
-        Observation.MergeFrom(other.Observation);
-      }
-      if (other.CustomIndicesI32.Length != 0) {
-        CustomIndicesI32 = other.CustomIndicesI32;
-      }
-      if (other.custom_ != null) {
-        if (custom_ == null) {
-          Custom = new global::ExternalCommunication.BatchedCustomInfo();
-        }
-        Custom.MergeFrom(other.Custom);
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 10: {
-            if (observation_ == null) {
-              Observation = new global::ExternalCommunication.BatchedObservation();
-            }
-            input.ReadMessage(Observation);
-            break;
-          }
-          case 18: {
-            CustomIndicesI32 = input.ReadBytes();
-            break;
-          }
-          case 26: {
-            if (custom_ == null) {
-              Custom = new global::ExternalCommunication.BatchedCustomInfo();
-            }
-            input.ReadMessage(Custom);
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 10: {
-            if (observation_ == null) {
-              Observation = new global::ExternalCommunication.BatchedObservation();
-            }
-            input.ReadMessage(Observation);
-            break;
-          }
-          case 18: {
-            CustomIndicesI32 = input.ReadBytes();
-            break;
-          }
-          case 26: {
-            if (custom_ == null) {
-              Custom = new global::ExternalCommunication.BatchedCustomInfo();
-            }
-            input.ReadMessage(Custom);
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class Screenshot : pb::IMessage<Screenshot>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<Screenshot> _parser = new pb::MessageParser<Screenshot>(() => new Screenshot());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<Screenshot> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[17]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Screenshot() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Screenshot(Screenshot other) : this() {
-      camera_ = other.camera_ != null ? other.camera_.Clone() : null;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Screenshot Clone() {
-      return new Screenshot(this);
-    }
-
-    /// <summary>Field number for the "camera" field.</summary>
-    public const int CameraFieldNumber = 1;
-    private global::ExternalCommunication.Transform camera_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.Transform Camera {
-      get { return camera_; }
-      set {
-        camera_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as Screenshot);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(Screenshot other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (!object.Equals(Camera, other.Camera)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (camera_ != null) hash ^= Camera.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (camera_ != null) {
-        output.WriteRawTag(10);
-        output.WriteMessage(Camera);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (camera_ != null) {
-        output.WriteRawTag(10);
-        output.WriteMessage(Camera);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (camera_ != null) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Camera);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(Screenshot other) {
-      if (other == null) {
-        return;
-      }
-      if (other.camera_ != null) {
-        if (camera_ == null) {
-          Camera = new global::ExternalCommunication.Transform();
-        }
-        Camera.MergeFrom(other.Camera);
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 10: {
-            if (camera_ == null) {
-              Camera = new global::ExternalCommunication.Transform();
-            }
-            input.ReadMessage(Camera);
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 10: {
-            if (camera_ == null) {
-              Camera = new global::ExternalCommunication.Transform();
-            }
-            input.ReadMessage(Camera);
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class Transform : pb::IMessage<Transform>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<Transform> _parser = new pb::MessageParser<Transform>(() => new Transform());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<Transform> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[18]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Transform() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Transform(Transform other) : this() {
-      position_ = other.position_ != null ? other.position_.Clone() : null;
-      euler_ = other.euler_ != null ? other.euler_.Clone() : null;
-      orientation_ = other.orientation_ != null ? other.orientation_.Clone() : null;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Transform Clone() {
-      return new Transform(this);
-    }
-
-    /// <summary>Field number for the "position" field.</summary>
-    public const int PositionFieldNumber = 1;
-    private global::ExternalCommunication.Vector3 position_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.Vector3 Position {
-      get { return position_; }
-      set {
-        position_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "euler" field.</summary>
-    public const int EulerFieldNumber = 2;
-    private global::ExternalCommunication.Vector3 euler_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.Vector3 Euler {
-      get { return euler_; }
-      set {
-        euler_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "orientation" field.</summary>
-    public const int OrientationFieldNumber = 3;
-    private global::ExternalCommunication.Quaternion orientation_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::ExternalCommunication.Quaternion Orientation {
-      get { return orientation_; }
-      set {
-        orientation_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as Transform);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(Transform other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (!object.Equals(Position, other.Position)) return false;
-      if (!object.Equals(Euler, other.Euler)) return false;
-      if (!object.Equals(Orientation, other.Orientation)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (position_ != null) hash ^= Position.GetHashCode();
-      if (euler_ != null) hash ^= Euler.GetHashCode();
-      if (orientation_ != null) hash ^= Orientation.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (position_ != null) {
-        output.WriteRawTag(10);
-        output.WriteMessage(Position);
-      }
-      if (euler_ != null) {
-        output.WriteRawTag(18);
-        output.WriteMessage(Euler);
-      }
-      if (orientation_ != null) {
-        output.WriteRawTag(26);
-        output.WriteMessage(Orientation);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (position_ != null) {
-        output.WriteRawTag(10);
-        output.WriteMessage(Position);
-      }
-      if (euler_ != null) {
-        output.WriteRawTag(18);
-        output.WriteMessage(Euler);
-      }
-      if (orientation_ != null) {
-        output.WriteRawTag(26);
-        output.WriteMessage(Orientation);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (position_ != null) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Position);
-      }
-      if (euler_ != null) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Euler);
-      }
-      if (orientation_ != null) {
-        size += 1 + pb::CodedOutputStream.ComputeMessageSize(Orientation);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(Transform other) {
-      if (other == null) {
-        return;
-      }
-      if (other.position_ != null) {
-        if (position_ == null) {
-          Position = new global::ExternalCommunication.Vector3();
-        }
-        Position.MergeFrom(other.Position);
-      }
-      if (other.euler_ != null) {
-        if (euler_ == null) {
-          Euler = new global::ExternalCommunication.Vector3();
-        }
-        Euler.MergeFrom(other.Euler);
-      }
-      if (other.orientation_ != null) {
-        if (orientation_ == null) {
-          Orientation = new global::ExternalCommunication.Quaternion();
-        }
-        Orientation.MergeFrom(other.Orientation);
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 10: {
-            if (position_ == null) {
-              Position = new global::ExternalCommunication.Vector3();
-            }
-            input.ReadMessage(Position);
-            break;
-          }
-          case 18: {
-            if (euler_ == null) {
-              Euler = new global::ExternalCommunication.Vector3();
-            }
-            input.ReadMessage(Euler);
-            break;
-          }
-          case 26: {
-            if (orientation_ == null) {
-              Orientation = new global::ExternalCommunication.Quaternion();
-            }
-            input.ReadMessage(Orientation);
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 10: {
-            if (position_ == null) {
-              Position = new global::ExternalCommunication.Vector3();
-            }
-            input.ReadMessage(Position);
-            break;
-          }
-          case 18: {
-            if (euler_ == null) {
-              Euler = new global::ExternalCommunication.Vector3();
-            }
-            input.ReadMessage(Euler);
-            break;
-          }
-          case 26: {
-            if (orientation_ == null) {
-              Orientation = new global::ExternalCommunication.Quaternion();
-            }
-            input.ReadMessage(Orientation);
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class Vector3 : pb::IMessage<Vector3>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<Vector3> _parser = new pb::MessageParser<Vector3>(() => new Vector3());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<Vector3> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[19]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Vector3() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Vector3(Vector3 other) : this() {
-      x_ = other.x_;
-      y_ = other.y_;
-      z_ = other.z_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Vector3 Clone() {
-      return new Vector3(this);
-    }
-
-    /// <summary>Field number for the "x" field.</summary>
-    public const int XFieldNumber = 1;
-    private float x_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public float X {
-      get { return x_; }
-      set {
-        x_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "y" field.</summary>
-    public const int YFieldNumber = 2;
-    private float y_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public float Y {
-      get { return y_; }
-      set {
-        y_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "z" field.</summary>
-    public const int ZFieldNumber = 3;
-    private float z_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public float Z {
-      get { return z_; }
-      set {
-        z_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as Vector3);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(Vector3 other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(X, other.X)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(Y, other.Y)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(Z, other.Z)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (X != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(X);
-      if (Y != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(Y);
-      if (Z != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(Z);
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (X != 0F) {
-        output.WriteRawTag(13);
-        output.WriteFloat(X);
-      }
-      if (Y != 0F) {
-        output.WriteRawTag(21);
-        output.WriteFloat(Y);
-      }
-      if (Z != 0F) {
-        output.WriteRawTag(29);
-        output.WriteFloat(Z);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (X != 0F) {
-        output.WriteRawTag(13);
-        output.WriteFloat(X);
-      }
-      if (Y != 0F) {
-        output.WriteRawTag(21);
-        output.WriteFloat(Y);
-      }
-      if (Z != 0F) {
-        output.WriteRawTag(29);
-        output.WriteFloat(Z);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (X != 0F) {
-        size += 1 + 4;
-      }
-      if (Y != 0F) {
-        size += 1 + 4;
-      }
-      if (Z != 0F) {
-        size += 1 + 4;
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(Vector3 other) {
-      if (other == null) {
-        return;
-      }
-      if (other.X != 0F) {
-        X = other.X;
-      }
-      if (other.Y != 0F) {
-        Y = other.Y;
-      }
-      if (other.Z != 0F) {
-        Z = other.Z;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 13: {
-            X = input.ReadFloat();
-            break;
-          }
-          case 21: {
-            Y = input.ReadFloat();
-            break;
-          }
-          case 29: {
-            Z = input.ReadFloat();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 13: {
-            X = input.ReadFloat();
-            break;
-          }
-          case 21: {
-            Y = input.ReadFloat();
-            break;
-          }
-          case 29: {
-            Z = input.ReadFloat();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class Quaternion : pb::IMessage<Quaternion>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<Quaternion> _parser = new pb::MessageParser<Quaternion>(() => new Quaternion());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<Quaternion> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::ExternalCommunication.CommunicationReflection.Descriptor.MessageTypes[20]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Quaternion() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Quaternion(Quaternion other) : this() {
-      x_ = other.x_;
-      y_ = other.y_;
-      z_ = other.z_;
-      w_ = other.w_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public Quaternion Clone() {
-      return new Quaternion(this);
-    }
-
-    /// <summary>Field number for the "x" field.</summary>
-    public const int XFieldNumber = 1;
-    private float x_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public float X {
-      get { return x_; }
-      set {
-        x_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "y" field.</summary>
-    public const int YFieldNumber = 2;
-    private float y_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public float Y {
-      get { return y_; }
-      set {
-        y_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "z" field.</summary>
-    public const int ZFieldNumber = 3;
-    private float z_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public float Z {
-      get { return z_; }
-      set {
-        z_ = value;
-      }
-    }
-
-    /// <summary>Field number for the "w" field.</summary>
-    public const int WFieldNumber = 4;
-    private float w_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public float W {
-      get { return w_; }
-      set {
-        w_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as Quaternion);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(Quaternion other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(X, other.X)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(Y, other.Y)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(Z, other.Z)) return false;
-      if (!pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.Equals(W, other.W)) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (X != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(X);
-      if (Y != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(Y);
-      if (Z != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(Z);
-      if (W != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(W);
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (X != 0F) {
-        output.WriteRawTag(13);
-        output.WriteFloat(X);
-      }
-      if (Y != 0F) {
-        output.WriteRawTag(21);
-        output.WriteFloat(Y);
-      }
-      if (Z != 0F) {
-        output.WriteRawTag(29);
-        output.WriteFloat(Z);
-      }
-      if (W != 0F) {
-        output.WriteRawTag(37);
-        output.WriteFloat(W);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (X != 0F) {
-        output.WriteRawTag(13);
-        output.WriteFloat(X);
-      }
-      if (Y != 0F) {
-        output.WriteRawTag(21);
-        output.WriteFloat(Y);
-      }
-      if (Z != 0F) {
-        output.WriteRawTag(29);
-        output.WriteFloat(Z);
-      }
-      if (W != 0F) {
-        output.WriteRawTag(37);
-        output.WriteFloat(W);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (X != 0F) {
-        size += 1 + 4;
-      }
-      if (Y != 0F) {
-        size += 1 + 4;
-      }
-      if (Z != 0F) {
-        size += 1 + 4;
-      }
-      if (W != 0F) {
-        size += 1 + 4;
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(Quaternion other) {
-      if (other == null) {
-        return;
-      }
-      if (other.X != 0F) {
-        X = other.X;
-      }
-      if (other.Y != 0F) {
-        Y = other.Y;
-      }
-      if (other.Z != 0F) {
-        Z = other.Z;
-      }
-      if (other.W != 0F) {
-        W = other.W;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 13: {
-            X = input.ReadFloat();
-            break;
-          }
-          case 21: {
-            Y = input.ReadFloat();
-            break;
-          }
-          case 29: {
-            Z = input.ReadFloat();
-            break;
-          }
-          case 37: {
-            W = input.ReadFloat();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 13: {
-            X = input.ReadFloat();
-            break;
-          }
-          case 21: {
-            Y = input.ReadFloat();
-            break;
-          }
-          case 29: {
-            Z = input.ReadFloat();
-            break;
-          }
-          case 37: {
-            W = input.ReadFloat();
             break;
           }
         }

@@ -5,6 +5,6 @@ Do not edit these files manually.
 
 Regenerate with:
 
-```powershell
-pwsh ./Protobuf/generate_protos.ps1
+```bash
+bash ./Protobuf/generate_protos.sh
 ```

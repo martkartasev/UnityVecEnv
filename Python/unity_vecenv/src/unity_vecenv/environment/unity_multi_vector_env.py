@@ -5,10 +5,9 @@ from gymnasium import spaces
 from gymnasium.vector import VectorEnv, AutoresetMode
 
 from unity_vecenv.environment.unity_vector_env import _normalize_reset_seeds, _normalize_ui_strings
+from unity_vecenv.protocol import EnvironmentParameterValue
 
 import threading
-
-EnvironmentParameterValue = Union[str, float, int]
 
 
 class _ThreadWorker:

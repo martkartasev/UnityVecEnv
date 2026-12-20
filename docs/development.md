@@ -28,7 +28,41 @@ The wire format is defined in `Protobuf/communication.proto`. After editing it, 
 bash ./Protobuf/generate_protos.sh
 ```
 
-`--help` lists the options: another `.proto` file, another `protoc`, other output directories, or skipping one of the two languages. The generated files live in `Python/unity_vecenv/src/unity_vecenv/protobuf_gen` and `Unity/Runtime/Scripts/ProtobufGenerated`.
+`--help` lists the options: another `.proto` file, another `protoc`, other output directories, or skipping one of the two languages. The generated files live in `Python/unity_vecenv/src/unity_vecenv/protocol/protobuf` and `Unity/Runtime/Scripts/VecEnv/Protocol/Protobuf/Wire`. Use a `protoc` of the protobuf version that generated the checked-in files (the Python header names it), so the runtime floor in `pyproject.toml` stays correct.
+
+Both sides send `ProtocolVersion.PROTOCOL_VERSION_CURRENT` at initialize and refuse a peer with another version. Bump it in the `.proto` with any change an older peer cannot read, such as a renumbered field or a field whose meaning changed. Adding a field the old peer can ignore needs no bump.
+
+## Protocol layers
+
+Each side keeps three layers apart, so the transport or the wire format can be replaced without touching the environment code:
+
+| Layer | Python | Unity |
+|---|---|---|
+| Environment | `UnityVectorEnv`: Gymnasium spaces, info dicts, argument checks | `GymVecEnvManager`: agents, physics stepping |
+| Connection / transport | `connection.UnityConnection`, implemented by `HttpConnection` | `IExternalCommunication`, implemented by `Transport` subclasses such as `HttpTransport` |
+| Serializer | `protocol.MessageSerializer`, implemented by `ProtobufSerializer` | `IMessageSerializer`, implemented by `ProtobufSerializer` |
+
+The environment layers exchange the format-neutral types in `unity_vecenv.protocol` and `Scripts.VecEnv.Message`; only the serializers see generated protobuf types.
+
+### Adding a transport
+
+On the Unity side, derive from `Transport`, deserialize each incoming request with an `IMessageSerializer`, pass it to `SubmitInitialize`, `SubmitReset` or `SubmitStep`, and send the serialized result when the returned task completes. Implement `StopReceiving` to close the channel. Register the transport under a name before the scene loads, and start the build with `-transport <name>`:
+
+```csharp
+[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+private static void RegisterTransport()
+{
+    TransportRegistry.Register("pipe", settings => new PipeTransport(new ProtobufSerializer(), settings.Port));
+}
+```
+
+On the Python side, implement the four methods of `UnityConnection` (`initialize`, `reset`, `step`, `close`) and pass an instance to the environment. With a connection, `UnityVectorEnv` neither searches for a port nor launches a process:
+
+```python
+env = UnityVectorEnv(connection=PipeConnection(...), num_envs=4)
+```
+
+`FakeConnection` in `tests/fake_connection.py` is the smallest example, and the tests use it to exercise the environment without Unity.
 
 ## Releasing
 

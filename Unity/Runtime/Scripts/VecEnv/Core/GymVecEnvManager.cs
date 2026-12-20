@@ -96,7 +96,7 @@ namespace Scripts.VecEnv.Core
 
         private void Awake()
         {
-            _communicator = CommunicatorHttpServer.Instance;
+            _communicator = TransportRegistry.Open(Bootstrap.TransportSettings);
         }
 
 
@@ -399,7 +399,7 @@ namespace Scripts.VecEnv.Core
         private Step ReceiveStep(Step step)
         {
             UpdateUserStrings(step.UiStrings);
-            Time.timeScale = step.TimeScale;
+            if (step.TimeScale.HasValue) Time.timeScale = step.TimeScale.Value;
 
             if (step.PhysicsStepCount == 0) step.PhysicsStepCount = physicsStepsPerGymStep;
 

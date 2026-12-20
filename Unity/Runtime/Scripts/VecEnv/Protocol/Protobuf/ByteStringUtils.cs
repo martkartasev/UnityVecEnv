@@ -1,7 +1,8 @@
 using System;
 using Google.Protobuf;
+using Scripts.VecEnv.Message;
 
-namespace Scripts.VecEnv.Message
+namespace Scripts.VecEnv.Protocol.Protobuf
 {
     public static class ByteStringUtils
     {

@@ -1,8 +1,8 @@
-from unity_vecenv.protobuf_gen.communication_pb2 import InitializeEnvironments
+from unity_vecenv.protocol.protobuf.communication_pb2 import InitializeRequest
 
 
 def test_generated_protobuf_round_trip():
-    message = InitializeEnvironments(requestedNumberOfEnvs=8)
-    decoded = InitializeEnvironments.FromString(message.SerializeToString())
+    message = InitializeRequest(num_envs=8)
+    decoded = InitializeRequest.FromString(message.SerializeToString())
 
-    assert decoded.requestedNumberOfEnvs == 8
+    assert decoded.num_envs == 8

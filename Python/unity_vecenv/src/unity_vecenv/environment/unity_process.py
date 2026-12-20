@@ -1,6 +1,6 @@
 import subprocess
 
-from unity_vecenv.environment.protocol_constants import (
+from unity_vecenv.environment.launch_arguments import (
     ARG_AGENT_COUNT,
     ARG_CHANNEL,
     ARG_DECISION_PERIOD,

@@ -66,7 +66,7 @@ This is useful for connecting to the Unity Editor during development.
 | `start_process` | `bool` | `True` | Whether to launch Unity automatically. |
 | `no_graphics` | `bool` | `True` | Run Unity in headless mode (no window). |
 | `time_scale` | `float` | `10` | Unity `Time.timeScale`. Values above `1` speed up simulation. |
-| `physics_steps_per_action` | `int` | `10` | Fixed-update steps Unity runs for each action; sent with every step as `Step.stepCount`. |
+| `physics_steps_per_action` | `int` | `10` | Fixed-update steps Unity runs for each action; sent with every step as `StepRequest.physics_steps`. |
 | `port` | `int` | `50010` | Base HTTP port. Automatically incremented if the port is busy. |
 | `num_envs` | `int` | `1` | Number of parallel agents to request from Unity. |
 | `scene_load` | `str` | `""` | Scene name to load on startup (passed as a command-line argument). |
@@ -74,6 +74,7 @@ This is useful for connecting to the Unity Editor during development.
 | `env_parameters` | `Mapping[str, str \| float \| int] \| None` | `None` | Parameters sent during environment initialization and available in Unity before `GymAgent.Initialize()`. |
 | `autoreset_mode` | `AutoresetMode \| str` | `AutoresetMode.NEXT_STEP` | `NEXT_STEP` returns the terminal observation; `SAME_STEP` resets before returning and stores terminal observations in `info["final_observation"]`. Strings `"next_step"` and `"same_step"` are also accepted. |
 | `reload_scene` | `bool` | `False` | Reload the scene on the first initialize too, so the first episode starts from the same state as every later `reinitialize()`. See "Reinitializing and scene reloads". |
+| `connection` | `UnityConnection \| None` | `None` | An already-open connection to Unity. When given, no port is searched and no process is launched, so `executable_path` must stay `None`; `close()` closes the connection. See [development.md](development.md#adding-a-transport). |
 
 ## Gymnasium API
 
@@ -247,15 +248,17 @@ rename_onnx_tensors(
 
 ## Communication details
 
-Python talks to Unity over plain HTTP on `localhost`. Each call is a synchronous POST with a protobuf-encoded body:
+By default Python talks to Unity over plain HTTP on `localhost`. Each call is a synchronous POST with a protobuf-encoded body, matching the `VecEnv` service in `Protobuf/communication.proto`:
 
 | Endpoint | Request | Response |
 |---|---|---|
-| `/initialize/` | `InitializeEnvironments` | `EnvironmentDescription` |
-| `/reset/` | `Reset` | `BatchedResetResults` |
-| `/step/` | `Step` | `BatchedStepResults` |
+| `/initialize/` | `InitializeRequest` | `InitializeResponse` |
+| `/reset/` | `ResetRequest` | `ResetResponse` |
+| `/step/` | `StepRequest` | `StepResponse` |
 
-The client retries up to 20 times with 0.25 s delays and uses a 30-second per-request timeout.
+`HttpConnection` retries a failed or timed-out request up to 20 times with 0.25 s delays and uses a 30-second per-request timeout. A request Unity rejects (status 4xx) raises `ProtocolError` at once with Unity's reason.
+
+Both sides exchange a protocol version at initialize. When the Python package and the Unity package speak different versions, Unity answers with status 400 and Python raises `ProtocolError`; a Unity package too old to send a version makes Python raise `ProtocolMismatchError`. Install the same release of both.
 
 Observations are transmitted as raw byte arrays (`float32` little-endian for continuous, `int32` little-endian for discrete) and deserialized with `numpy.frombuffer` — no per-element parsing overhead.
 
@@ -274,10 +277,11 @@ With `start_process=True`, `UnityVectorEnv` launches the build as
 | Argument | Effect |
 |---|---|
 | `-channel <port>` | HTTP server port. Defaults to `50010`. |
+| `-transport <name>` | Transport Unity opens, by its name in `TransportRegistry`. Defaults to `http`, the only built-in one. |
 | `-timeout <ms>` | Unity quits when no step arrives within this many milliseconds; `0` waits forever. Defaults to `3000` when absent, which is why Python passes `0`. |
 | `-agentcount <n>` | Agents or environments to spawn, depending on the scene's `SpawnMode`. |
 | `-timescale <f>` | Initial `Time.timeScale`. |
 | `-scene <name>` | Scene to load before initialization. |
-| `-decisionperiod <n>` | Physics steps per step when a `Step` message carries no `stepCount`, and for the disconnected stepper that runs before a client connects. Defaults to `10`. `UnityVectorEnv` never passes it, because it sends `physics_steps_per_action` with every step. |
+| `-decisionperiod <n>` | Physics steps per step when a `StepRequest` carries no `physics_steps`, and for the disconnected stepper that runs before a client connects. Defaults to `10`. `UnityVectorEnv` never passes it, because it sends `physics_steps_per_action` with every step. |
 
 `-logfile`, `-batchmode` and `-nographics` are Unity's own player arguments.

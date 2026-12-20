@@ -1,29 +1,45 @@
 syntax = "proto3";
-package ExternalCommunication;
+package unity_vecenv.protocol;
 
-enum AutoResetMode {
-  NextStep = 0;
-  SameStep = 1;
-  Disabled = 2;
+option csharp_namespace = "Scripts.VecEnv.Protocol.Protobuf.Wire";
+
+// Bump CURRENT on any change an older peer cannot read; both sides refuse a mismatch at Initialize.
+enum ProtocolVersion {
+  PROTOCOL_VERSION_UNSPECIFIED = 0;
+  PROTOCOL_VERSION_CURRENT = 1;
 }
 
-message InitializeEnvironments {
-  AutoResetMode autoResetMode = 1;
-  int32 requestedNumberOfEnvs = 2;
+service VecEnv {
+  rpc Initialize(InitializeRequest) returns (InitializeResponse);
+  rpc Reset(ResetRequest) returns (ResetResponse);
+  rpc Step(StepRequest) returns (StepResponse);
+}
+
+enum AutoResetMode {
+  AUTO_RESET_MODE_NEXT_STEP = 0;
+  AUTO_RESET_MODE_SAME_STEP = 1;
+  AUTO_RESET_MODE_DISABLED = 2;
+}
+
+message InitializeRequest {
+  uint32 protocol_version = 6;
+  AutoResetMode auto_reset_mode = 1;
+  int32 num_envs = 2;
   repeated EnvironmentParameter parameters = 3;
 
   // Empty keeps the current scene; a different name forces a reload.
-  string sceneName = 4;
+  string scene_name = 4;
 
-  // Reload the scene even when sceneName is unchanged.
-  bool reloadScene = 5;
+  // Reload the scene even when scene_name is unchanged.
+  bool reload_scene = 5;
 }
 
-message EnvironmentDescription {
-  repeated Space singleObservationSpace = 1;
-  repeated Space singleActionSpace = 2;
-  int32 trueNumberOfEnvs = 3;
-  repeated VisualObservationSpace singleVisualObservationSpace = 4;
+message InitializeResponse {
+  uint32 protocol_version = 6;
+  repeated Space single_observation_space = 1;
+  repeated Space single_action_space = 2;
+  int32 num_envs = 3;
+  repeated VisualObservationSpace single_visual_observation_space = 4;
   repeated EnvironmentParameter parameters = 5;
 }
 
@@ -40,22 +56,22 @@ message EnvironmentParameter {
 message Space {
   string name = 1;
 
-  int32 continuousSize = 2;
-  repeated MinMax continuousRange = 3;
+  int32 continuous_size = 2;
+  repeated MinMax continuous_ranges = 3;
 
-  repeated int32 discreteSize = 4;
+  repeated int32 discrete_sizes = 4;
 }
 
 message MinMax {
   int32 index = 1;
 
-  float minValue = 2;
-  float maxValue = 3;
+  float min_value = 2;
+  float max_value = 3;
 }
 
-message Reset {
-  repeated ResetParameters envsToReset = 1;
-  bool reloadScene = 2;
+message ResetRequest {
+  repeated ResetParameters envs_to_reset = 1;
+  bool reload_scene = 2;
 }
 
 message ResetParameters {
@@ -64,37 +80,30 @@ message ResetParameters {
   optional int32 seed = 3;
 }
 
-message Step {
+message StepRequest {
   repeated Action actions = 1;
-  optional int32 stepCount = 2;
-  optional float timeScale = 3;
-  bool applyActionEveryPhysicsStep = 4;
-  repeated string uiStrings = 5;
+  optional int32 physics_steps = 2;
+  optional float time_scale = 3;
+  bool apply_action_every_physics_step = 4;
+  repeated string ui_strings = 5;
 }
 
 message Action {
-  int32 agentIndex = 1;
-
-  repeated float continuous = 2;
-  repeated int32 discrete = 3;
-}
-
-message Observation {
-  int32 index = 1;
+  reserved 1;
 
   repeated float continuous = 2;
   repeated int32 discrete = 3;
 }
 
 enum VisualObservationDataType {
-  UInt8 = 0;
-  Float32 = 1;
+  VISUAL_OBSERVATION_DATA_TYPE_UINT8 = 0;
+  VISUAL_OBSERVATION_DATA_TYPE_FLOAT32 = 1;
 }
 
 message VisualObservationSpace {
   string name = 1;
   repeated int32 shape = 2;
-  VisualObservationDataType dataType = 3;
+  VisualObservationDataType data_type = 3;
   float low = 4;
   float high = 5;
 }
@@ -135,7 +144,13 @@ message BatchedFinalInfo {
   BatchedObservation final_observation = 1;
 }
 
-message BatchedStepResults {
+message ResetResponse {
+  BatchedObservation observation = 1;
+  bytes custom_indices_i32 = 2;
+  BatchedCustomInfo custom = 3;
+}
+
+message StepResponse {
   BatchedObservation observation = 1;
   bytes rewards_f32 = 2;
   bytes dones = 3;
@@ -144,33 +159,4 @@ message BatchedStepResults {
   BatchedCustomInfo custom = 6;
   bytes final_indices_i32 = 7;
   BatchedFinalInfo final_info = 8;
-}
-
-message BatchedResetResults {
-  BatchedObservation observation = 1;
-  bytes custom_indices_i32 = 2;
-  BatchedCustomInfo custom = 3;
-}
-
-message Screenshot {
-  Transform camera = 1;
-}
-
-message Transform {
-  Vector3 position = 1;
-  optional Vector3 euler = 2;
-  optional Quaternion orientation = 3;
-}
-
-message Vector3 {
-  float x = 1;
-  float y = 2;
-  float z = 3;
-}
-
-message Quaternion {
-  float x = 1;
-  float y = 2;
-  float z = 3;
-  float w = 4;
 }
