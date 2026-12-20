@@ -279,7 +279,7 @@ With `start_process=True`, `UnityVectorEnv` launches the build as
 | `-channel <port>` | HTTP server port. Defaults to `50010`. |
 | `-transport <name>` | Transport Unity opens, by its name in `TransportRegistry`. Defaults to `http`, the only built-in one. |
 | `-timeout <ms>` | Unity quits when no step arrives within this many milliseconds; `0` waits forever. Defaults to `3000` when absent, which is why Python passes `0`. |
-| `-agentcount <n>` | Agents or environments to spawn, depending on the scene's `SpawnMode`. |
+| `-agentcount <n>` | Agents to spawn, or environments when the scene has a `GymEnvironmentTemplate`. |
 | `-timescale <f>` | Initial `Time.timeScale`. |
 | `-scene <name>` | Scene to load before initialization. |
 | `-decisionperiod <n>` | Physics steps per step when a `StepRequest` carries no `physics_steps`, and for the disconnected stepper that runs before a client connects. Defaults to `10`. `UnityVectorEnv` never passes it, because it sends `physics_steps_per_action` with every step. |

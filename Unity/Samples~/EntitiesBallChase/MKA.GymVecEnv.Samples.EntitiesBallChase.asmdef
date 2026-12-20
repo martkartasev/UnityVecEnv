@@ -1,0 +1,45 @@
+{
+    "name": "MKA.GymVecEnv.Samples.EntitiesBallChase",
+    "rootNamespace": "",
+    "references": [
+        "MKA.GymVecEnv",
+        "MKA.GymVecEnv.Session",
+        "MKA.GymVecEnv.Entities",
+        "Unity.Entities",
+        "Unity.Entities.Graphics",
+        "Unity.Burst",
+        "Unity.Collections",
+        "Unity.Mathematics",
+        "Unity.Transforms",
+        "Unity.Physics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "GYMVECENV_ENTITIES",
+        "GYMVECENV_UNITY_PHYSICS",
+        "GYMVECENV_ENTITIES_GRAPHICS"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.entities",
+            "expression": "6.5.0",
+            "define": "GYMVECENV_ENTITIES"
+        },
+        {
+            "name": "com.unity.physics",
+            "expression": "6.5.0",
+            "define": "GYMVECENV_UNITY_PHYSICS"
+        },
+        {
+            "name": "com.unity.entities.graphics",
+            "expression": "6.5.0",
+            "define": "GYMVECENV_ENTITIES_GRAPHICS"
+        }
+    ],
+    "noEngineReferences": false
+}

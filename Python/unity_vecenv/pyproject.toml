@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unity-vecenv"
-version = "0.1.9"
+version = "0.2.0"
 description = "Gymnasium-compatible vectorized reinforcement-learning environments backed by Unity."
 readme = "README.md"
 authors = [

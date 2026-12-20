@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using Scripts.VecEnv.Message;
 using Unity.InferenceEngine;
 
@@ -41,6 +42,11 @@ namespace Scripts.VecEnv.Inference
 
         public AgentAction DoInference(AgentObservation observation)
         {
+            return DoInference(observation.Batch, observation.Row);
+        }
+
+        public AgentAction DoInference(ObservationBatch observations, int agentIndex)
+        {
             if (_disposed)
             {
                 throw new ObjectDisposedException(nameof(InferenceHelper));
@@ -49,7 +55,7 @@ namespace Scripts.VecEnv.Inference
             var inputTensors = new List<Tensor>(_model.inputs.Count);
             try
             {
-                BindInputs(observation, inputTensors);
+                BindInputs(observations, agentIndex, inputTensors);
                 _worker.Schedule();
                 return HandleOutput();
             }
@@ -63,29 +69,32 @@ namespace Scripts.VecEnv.Inference
         }
 
         private void BindInputs(
-            AgentObservation observation,
+            ObservationBatch observations,
+            int agentIndex,
             List<Tensor> inputTensors)
         {
             if (_obsContinuous.name != null)
             {
-                if (observation.Continuous == null || observation.Continuous.Length == 0)
+                if (observations.ContinuousSize == 0)
                 {
                     throw new ArgumentException("Model expects 'obs_continuous' but observation did not provide continuous values.");
                 }
 
-                var inputTensor = new Tensor<float>(new TensorShape(1, observation.Continuous.Length), observation.Continuous);
+                var inputTensor = new Tensor<float>(
+                    new TensorShape(1, observations.ContinuousSize), observations.ContinuousRow(agentIndex).ToArray());
                 inputTensors.Add(inputTensor);
                 _worker.SetInput(_obsContinuous.name, inputTensor);
             }
 
             if (_obsDiscrete.name != null)
             {
-                if (observation.Discrete == null || observation.Discrete.Length == 0)
+                if (observations.DiscreteSize == 0)
                 {
                     throw new ArgumentException("Model expects 'obs_discrete' but observation did not provide discrete values.");
                 }
 
-                var inputTensor = new Tensor<int>(new TensorShape(1, observation.Discrete.Length), observation.Discrete);
+                var inputTensor = new Tensor<int>(
+                    new TensorShape(1, observations.DiscreteSize), observations.DiscreteRow(agentIndex).ToArray());
                 inputTensors.Add(inputTensor);
                 _worker.SetInput(_obsDiscrete.name, inputTensor);
             }
@@ -98,7 +107,7 @@ namespace Scripts.VecEnv.Inference
                         "Model defines visual observation inputs, but no visual observation descriptions were provided when creating the inference helper.");
                 }
 
-                var visualLookup = BuildVisualLookup(observation);
+                var visualLookup = BuildVisualLookup(observations);
                 foreach (var visualInput in _visualInputs)
                 {
                     var visualKey = GetVisualObservationLookupKey(visualInput.name);
@@ -108,7 +117,7 @@ namespace Scripts.VecEnv.Inference
                             $"Model expects visual input '{visualInput.name}', but no matching visual observation named '{visualKey}' was provided.");
                     }
 
-                    var inputTensor = CreateVisualInputTensor(binding.Observation, binding.Description, visualInput);
+                    var inputTensor = CreateVisualInputTensor(binding.Stream.Frame(agentIndex), binding.Description, visualInput);
                     inputTensors.Add(inputTensor);
                     _worker.SetInput(visualInput.name, inputTensor);
                 }
@@ -142,7 +151,7 @@ namespace Scripts.VecEnv.Inference
         }
 
         private static Tensor CreateVisualInputTensor(
-            AgentVisualObservation visualObservation,
+            ReadOnlySpan<byte> frame,
             VisualObservationDescription description,
             Model.Input modelInput)
         {
@@ -162,13 +171,13 @@ namespace Scripts.VecEnv.Inference
             {
                 case VisualObservationDataType.UInt8:
                 {
-                    if (visualObservation.Data == null || visualObservation.Data.Length != sourceElementCount)
+                    if (frame.Length != sourceElementCount)
                     {
                         throw new ArgumentException(
-                            $"Visual observation '{description.Name}' has {visualObservation.Data?.Length ?? 0} bytes, expected {sourceElementCount}.");
+                            $"Visual observation '{description.Name}' has {frame.Length} bytes, expected {sourceElementCount}.");
                     }
 
-                    var values = ConvertUInt8VisualData(visualObservation.Data, targetElementCount, replicateSingleChannel);
+                    var values = ConvertUInt8VisualData(frame, targetElementCount, replicateSingleChannel);
 
                     return new Tensor<float>(tensorShape, values);
                 }
@@ -176,14 +185,14 @@ namespace Scripts.VecEnv.Inference
                 case VisualObservationDataType.Float32:
                 {
                     var expectedBytes = sourceElementCount * sizeof(float);
-                    if (visualObservation.Data == null || visualObservation.Data.Length != expectedBytes)
+                    if (frame.Length != expectedBytes)
                     {
                         throw new ArgumentException(
-                            $"Visual observation '{description.Name}' has {visualObservation.Data?.Length ?? 0} bytes, expected {expectedBytes}.");
+                            $"Visual observation '{description.Name}' has {frame.Length} bytes, expected {expectedBytes}.");
                     }
 
                     var values = ConvertFloat32VisualData(
-                        visualObservation.Data,
+                        frame,
                         sourceElementCount,
                         targetElementCount,
                         replicateSingleChannel);
@@ -233,7 +242,7 @@ namespace Scripts.VecEnv.Inference
         }
 
         private static float[] ConvertUInt8VisualData(
-            byte[] sourceBytes,
+            ReadOnlySpan<byte> sourceBytes,
             int targetElementCount,
             bool replicateSingleChannel)
         {
@@ -252,13 +261,12 @@ namespace Scripts.VecEnv.Inference
         }
 
         private static float[] ConvertFloat32VisualData(
-            byte[] sourceBytes,
+            ReadOnlySpan<byte> sourceBytes,
             int sourceElementCount,
             int targetElementCount,
             bool replicateSingleChannel)
         {
-            var sourceValues = new float[sourceElementCount];
-            Buffer.BlockCopy(sourceBytes, 0, sourceValues, 0, sourceBytes.Length);
+            var sourceValues = MemoryMarshal.Cast<byte, float>(sourceBytes).ToArray();
 
             if (!replicateSingleChannel)
             {
@@ -278,7 +286,7 @@ namespace Scripts.VecEnv.Inference
             return values;
         }
 
-        private static float[] ReplicateSingleChannelToRgb(byte[] sourceBytes)
+        private static float[] ReplicateSingleChannelToRgb(ReadOnlySpan<byte> sourceBytes)
         {
             var values = new float[sourceBytes.Length * 3];
             for (var pixel = 0; pixel < sourceBytes.Length; pixel++)
@@ -366,18 +374,18 @@ namespace Scripts.VecEnv.Inference
                 .ToDictionary(description => SanitizeInputComponent(description.Name), description => description, StringComparer.Ordinal);
         }
 
-        private Dictionary<string, VisualObservationBinding> BuildVisualLookup(AgentObservation observation)
+        private Dictionary<string, VisualObservationBinding> BuildVisualLookup(ObservationBatch observations)
         {
             var lookup = new Dictionary<string, VisualObservationBinding>(StringComparer.Ordinal);
-            foreach (var visualObservation in observation.VisualObservations ?? Array.Empty<AgentVisualObservation>())
+            foreach (var stream in observations.Visual)
             {
-                var key = SanitizeInputComponent(visualObservation.Name);
+                var key = SanitizeInputComponent(stream.Name);
                 if (!_visualDescriptionsByKey.TryGetValue(key, out var description))
                 {
                     continue;
                 }
 
-                lookup[key] = new VisualObservationBinding(visualObservation, description);
+                lookup[key] = new VisualObservationBinding(stream, description);
             }
 
             return lookup;
@@ -425,12 +433,12 @@ namespace Scripts.VecEnv.Inference
 
         private readonly struct VisualObservationBinding
         {
-            public readonly AgentVisualObservation Observation;
+            public readonly VisualObservationBatch Stream;
             public readonly VisualObservationDescription Description;
 
-            public VisualObservationBinding(AgentVisualObservation observation, VisualObservationDescription description)
+            public VisualObservationBinding(VisualObservationBatch stream, VisualObservationDescription description)
             {
-                Observation = observation;
+                Stream = stream;
                 Description = description;
             }
         }

@@ -1,0 +1,19 @@
+{
+    "name": "MKA.GymVecEnv.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:eae87e42cfccff34f85dd7a9b300df0a",
+        "GUID:91ad184f27544a8c84d8dffa91b81bb9"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

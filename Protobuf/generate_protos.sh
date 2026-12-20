@@ -4,7 +4,7 @@ set -euo pipefail
 
 proto_file="communication.proto"
 python_out="../Python/unity_vecenv/src/unity_vecenv/protocol/protobuf"
-csharp_out="../Unity/Runtime/Scripts/VecEnv/Protocol/Protobuf/Wire"
+csharp_out="../Unity/Runtime/Scripts/VecEnv/Session/Protocol/Protobuf/Wire"
 protoc_bin="protoc"
 skip_python=false
 skip_csharp=false
@@ -17,7 +17,7 @@ Options:
   --proto-file PATH   Path to the .proto file (default: communication.proto)
   --python-out PATH   Python output directory
                       (default: ../Python/unity_vecenv/src/unity_vecenv/protocol/protobuf)
-  --csharp-out PATH   C# output directory (default: ../Unity/Runtime/Scripts/VecEnv/Protocol/Protobuf/Wire)
+  --csharp-out PATH   C# output directory (default: ../Unity/Runtime/Scripts/VecEnv/Session/Protocol/Protobuf/Wire)
   --protoc BIN        Protoc executable name/path (default: protoc)
   --skip-python       Skip Python generation
   --skip-csharp       Skip C# generation

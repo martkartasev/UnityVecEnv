@@ -23,8 +23,6 @@ namespace Scripts.VecEnv.Core
         protected bool InferenceEnabled;
         protected EnvironmentState TimeoutStatus = EnvironmentState.Truncated;
         private InferenceHelper _model;
-        private AgentObservation _latestObservation;
-        private AgentAction _latestAction;
         private AgentVisualObservationSource[] _visualObservationSources = Array.Empty<AgentVisualObservationSource>();
         private VisualObservationDescription[] _visualObservationDescriptions = Array.Empty<VisualObservationDescription>();
         private bool _visualObservationSourcesInitialized;
@@ -38,20 +36,23 @@ namespace Scripts.VecEnv.Core
         protected EnvironmentState DoneStatus;
         protected float EpisodeReward;
         protected float PreviousEpisodeReward;
-        private float _latestStepReward;
-        private int _gymAgentIndex = -1;
+        private readonly AgentObservation _observation = new(0, 0);
+        private bool _incompleteObservationReported;
+        private readonly CustomInfoBuilder _infoBuilder = new();
         private Random.State _resetRandomState;
         private bool _hasResetRandomState;
 
+        internal int AgentIndex { get; private set; } = -1;
+        internal float LatestStepReward { get; private set; }
+        internal float LastEpisodeReward => PreviousEpisodeReward;
+        internal AgentAction LatestAction { get; private set; }
+        internal ReadOnlySpan<float> LatestContinuousObservation => _observation.Continuous;
+        internal IReadOnlyList<AgentVisualObservationSource> VisualObservationSources => visualObservationSources;
+
         public int GetGymAgentIndex()
         {
-            if (_gymAgentIndex == -1)
-            {
-                Bootstrap.EnsureVecEnvInitialized();
-                GymVecEnvManager.Instance.RegisterAgent(this);
-            }
-
-            return _gymAgentIndex;
+            if (AgentIndex < 0) Bootstrap.RegisterAgent(this);
+            return AgentIndex;
         }
 
         protected virtual void Initialize()
@@ -66,72 +67,84 @@ namespace Scripts.VecEnv.Core
 
         protected virtual void CollectInfo(CustomInfoBuilder info)
         {
-            var legacyMetadata = new Dictionary<string, float>();
-            CollectInfo(legacyMetadata);
-            foreach (var entry in legacyMetadata)
-            {
-                info.Add(entry.Key, entry.Value);
-            }
-        }
-
-        [Obsolete("Override CollectInfo(CustomInfoBuilder info) instead. The Dictionary<string, float> overload is legacy compatibility only.")]
-        protected virtual void CollectInfo(Dictionary<string, float> metadata)
-        {
         }
 
         protected virtual void CollectEnvironmentParameters(EnvironmentParameterCollector parameters)
         {
         }
 
-
         protected virtual AgentAction ProduceDummyAction(AgentAction dummyAgentAction)
         {
             return dummyAgentAction;
         }
 
-        protected internal void DoInitialize()
+        public EnvironmentState IsDone()
+        {
+            return DoneStatus;
+        }
+
+        public float GetEpisodeReward()
+        {
+            return EpisodeReward;
+        }
+
+        public int GetCurrentStep()
+        {
+            return CurrentStep;
+        }
+
+        internal void AssignIndex(int index)
+        {
+            AgentIndex = index;
+        }
+
+        internal void DoInitialize()
         {
             EnsureVisualObservationSourcesInitialized();
             Initialize();
         }
 
-
-        protected internal Info ProduceInfo()
+        internal EnvironmentDescription DescribeEnvironment(int agentCount)
         {
-            var info = new Info();
-            info.AgentIndex = GetGymAgentIndex();
-
-            if (DoneStatus != EnvironmentState.Running)
+            EnsureVisualObservationSourcesInitialized();
+            var parameters = new EnvironmentParameterCollector();
+            CollectEnvironmentParameters(parameters);
+            return new EnvironmentDescription
             {
-                info.FinalObservation = _latestObservation;
-                info.EpisodeReward = EpisodeReward;
-                info.EpisodeLength = CurrentStep;
-            }
-
-            var customInfo = new CustomInfoBuilder();
-            CollectInfo(customInfo);
-            info.custom = customInfo.HasAnyValues ? customInfo : null;
-
-            return info;
+                ContinuousObservations = continuousObservations,
+                DiscreteObservations = discreteObservations.ToArray(),
+                VisualObservations = _visualObservationDescriptions,
+                ContinuousActions = continuousActions,
+                DiscreteActions = discreteActions.ToArray(),
+                Parameters = parameters.ToArray(),
+                AgentCount = agentCount
+            };
         }
 
-        protected internal EnvironmentParameter[] ProduceEnvironmentParameters()
+        internal void WriteObservation(ObservationBatch batch, int row)
         {
-            var collector = new EnvironmentParameterCollector();
-            CollectEnvironmentParameters(collector);
-            return collector.ToArray();
-        }
-
-        protected internal AgentObservation ProduceObservation()
-        {
-            var observation = new AgentObservation(continuousObservations, discreteObservations.Count);
+            _observation.BindTo(batch, row);
+            var observation = _observation;
             CollectObservation(ref observation);
-            observation.VisualObservations = BuildVisualObservations(forceSynchronousIfMissing: true);
-            _latestObservation = observation;
-            return observation;
+            if (observation != _observation) observation.CopyValuesTo(_observation);
+            if (!observation.IsComplete) ReportIncompleteObservation(observation);
+            WriteVisualObservations(batch, row);
         }
 
-        protected internal EnvironmentState DoGymStep()
+        internal void WriteInfo(CustomInfoBatch batch, int row)
+        {
+            _infoBuilder.Bind(batch, row);
+            CollectInfo(_infoBuilder);
+        }
+
+        internal float DoCollectReward()
+        {
+            LatestStepReward = CollectReward();
+            EpisodeReward += LatestStepReward;
+            return LatestStepReward;
+        }
+
+        internal EnvironmentState DoGymStep()
         {
             CurrentStep++;
             DoneStatus = GymStep();
@@ -139,14 +152,7 @@ namespace Scripts.VecEnv.Core
             return DoneStatus;
         }
 
-        protected internal float DoCollectReward()
-        {
-            _latestStepReward = CollectReward();
-            EpisodeReward += _latestStepReward;
-            return _latestStepReward;
-        }
-
-        protected internal void DoReset(int? seed = null)
+        internal void DoReset(int? seed)
         {
             PreviousEpisodeReward = EpisodeReward;
             var sharedRandomState = Random.state;
@@ -162,7 +168,7 @@ namespace Scripts.VecEnv.Core
                 }
                 else
                 {
-                    Random.InitState(_gymAgentIndex >= 0 ? _gymAgentIndex : 0);
+                    Random.InitState(Math.Max(AgentIndex, 0));
                 }
 
                 GymReset();
@@ -175,29 +181,18 @@ namespace Scripts.VecEnv.Core
             }
 
             EpisodeReward = 0;
-            _latestStepReward = 0;
+            LatestStepReward = 0;
             CurrentStep = 0;
             DoneStatus = EnvironmentState.Running;
         }
 
-        protected internal void DoSetAction(AgentAction agentAction)
+        internal void DoSetAction(AgentAction agentAction)
         {
-            _latestAction = agentAction;
+            LatestAction = agentAction;
             SetAction(agentAction);
         }
 
-        protected internal void AssignIndex(int index)
-        {
-            _gymAgentIndex = index;
-        }
-
-        protected internal VisualObservationDescription[] GetVisualObservationDescriptions()
-        {
-            EnsureVisualObservationSourcesInitialized();
-            return _visualObservationDescriptions;
-        }
-
-        protected internal void BeginVisualObservationCapture()
+        internal void BeginVisualObservationCapture()
         {
             EnsureVisualObservationSourcesInitialized();
             foreach (var source in _visualObservationSources)
@@ -206,25 +201,59 @@ namespace Scripts.VecEnv.Core
             }
         }
 
-        protected internal void DoInternalAction()
+        internal AgentAction ProduceLocalAction(ObservationBatch observations, int row)
         {
-            if (inferencePolicy != null)
-            {
-                if (_model == null || _model.PolicyAsset != inferencePolicy)
-                {
-                    DisposeInferenceHelper();
-                    EnsureVisualObservationSourcesInitialized();
-                    _model = new InferenceHelper(inferencePolicy, _visualObservationDescriptions);
-                }
-
-                InferenceEnabled = true;
-                DoSetAction(_model.DoInference(_latestObservation));
-            }
-            else
+            if (inferencePolicy == null)
             {
                 DisposeInferenceHelper();
                 InferenceEnabled = false;
-                DoSetAction(ProduceDummyAction(new AgentAction(continuousActions, discreteActions.Count)));
+                return ProduceDummyAction(new AgentAction(continuousActions, discreteActions.Count));
+            }
+
+            if (_model == null || _model.PolicyAsset != inferencePolicy)
+            {
+                DisposeInferenceHelper();
+                EnsureVisualObservationSourcesInitialized();
+                _model = new InferenceHelper(inferencePolicy, _visualObservationDescriptions);
+            }
+
+            InferenceEnabled = true;
+            return _model.DoInference(observations, row);
+        }
+
+        private void ReportIncompleteObservation(AgentObservation observation)
+        {
+            if (_incompleteObservationReported) return;
+
+            _incompleteObservationReported = true;
+            Debug.LogWarning(
+                $"GymAgent '{name}' appended {observation.Progress} observations; values that were not set are sent as zero. " +
+                "This warning is shown once per agent.",
+                this);
+        }
+
+        private void WriteVisualObservations(ObservationBatch batch, int row)
+        {
+            EnsureVisualObservationSourcesInitialized();
+            if (_visualObservationSources.Length != batch.Visual.Length)
+            {
+                throw new InvalidOperationException(
+                    $"GymAgent '{name}' has {_visualObservationSources.Length} visual observation sources, " +
+                    $"but the environment describes {batch.Visual.Length}. All agents must share one observation specification.");
+            }
+
+            for (var index = 0; index < _visualObservationSources.Length; index++)
+            {
+                var source = _visualObservationSources[index];
+                var stream = batch.Visual[index];
+                if (source.ObservationName != stream.Name)
+                {
+                    throw new InvalidOperationException(
+                        $"GymAgent '{name}' visual observation {index} is named '{source.ObservationName}', " +
+                        $"but the environment describes '{stream.Name}'. All agents must share one observation specification.");
+                }
+
+                source.WriteObservation(stream.Frame(row));
             }
         }
 
@@ -284,39 +313,6 @@ namespace Scripts.VecEnv.Core
             return description;
         }
 
-        private AgentVisualObservation[] BuildVisualObservations(bool forceSynchronousIfMissing)
-        {
-            EnsureVisualObservationSourcesInitialized();
-            if (_visualObservationSources.Length == 0)
-            {
-                return Array.Empty<AgentVisualObservation>();
-            }
-
-            var visualObservations = new AgentVisualObservation[_visualObservationSources.Length];
-            for (int i = 0; i < _visualObservationSources.Length; i++)
-            {
-                _visualObservationSources[i].EnsureLatestObservation(forceSynchronousIfMissing);
-                visualObservations[i] = _visualObservationSources[i].BuildObservation();
-            }
-
-            return visualObservations;
-        }
-
-        public EnvironmentState IsDone()
-        {
-            return DoneStatus;
-        }
-
-        public float GetEpisodeReward()
-        {
-            return EpisodeReward;
-        }
-
-        public int GetCurrentStep()
-        {
-            return CurrentStep;
-        }
-
         private void OnDestroy()
         {
             DisposeInferenceHelper();
@@ -327,11 +323,6 @@ namespace Scripts.VecEnv.Core
                 {
                     source.ShutdownSource();
                 }
-            }
-
-            if (GymVecEnvManager.IsInitialized)
-            {
-                GymVecEnvManager.Instance.UnregisterAgent(this);
             }
         }
     }

@@ -8,6 +8,7 @@ Use a Unity scene as a reinforcement-learning environment for Python. UnityVecEn
 - A standard Gymnasium `VectorEnv`, so existing Gymnasium-based trainers work unchanged.
 - Observations as numbers, integer choices or camera images. Agents can report extra values, and Python can pass settings to the scene when it starts.
 - Save a trained PyTorch network as ONNX and run it inside Unity without Python, through Unity's Inference Engine.
+- Agents are ordinary GameObjects by default. An Entities (DOTS) backend is included as a proof of concept.
 
 ## Installation
 
@@ -19,10 +20,10 @@ pip install "unity-vecenv[onnx]"          # optional: onnx and torch, for ONNX e
 In Unity (6000.0 or newer), open **Window > Package Manager > + > Install package from git URL** and paste the URL of the tag that matches your Python version, for example
 
 ```text
-https://github.com/martkartasev/UnityVecEnv.git?path=/Unity#v0.1.9
+https://github.com/martkartasev/UnityVecEnv.git?path=/Unity#v0.2.0
 ```
 
-or add that URL under `"dependencies"` in `Packages/manifest.json` as `"com.mka.gymvecenv"`. The project is in alpha and the two halves must carry the same version, so install a specific version on both sides, for example `pip install unity-vecenv==0.1.9` with tag `v0.1.9`. Published versions are listed under [tags](https://github.com/martkartasev/UnityVecEnv/tags).
+or add that URL under `"dependencies"` in `Packages/manifest.json` as `"com.mka.gymvecenv"`. The project is in alpha and the two halves must carry the same version, so install a specific version on both sides, for example `pip install unity-vecenv==0.2.0` with tag `v0.2.0`. Published versions are listed under [tags](https://github.com/martkartasev/UnityVecEnv/tags).
 
 ## Usage
 
@@ -34,18 +35,27 @@ using Scripts.VecEnv.Message;
 
 public class MyAgent : GymAgent
 {
-    protected override void GymReset() { }                                   // start a new episode
-    protected override void SetAction(AgentAction action) { }                // apply action.Continuous[...]
-    protected override void CollectObservation(ref AgentObservation obs)     // what the agent sees
+    protected override void GymReset() { }                                          // start a new episode
+    protected override void SetAction(AgentAction action) { }                       // apply action.Continuous[...]
+    protected override void CollectObservation(ref AgentObservation observation)    // what the agent sees
     {
-        obs.AppendContinuous(transform.position);
+        observation.AppendContinuous(transform.position);
     }
-    protected override float CollectReward() { return 0f; }                  // this step's reward
-    protected override EnvironmentState GymStep()                            // Running, or Done / Truncated
+    protected override float CollectReward() { return 0f; }                         // this step's reward
+    protected override EnvironmentState GymStep()                                   // Running, or Done / Truncated
     {
         return EnvironmentState.Running;
     }
 }
+```
+
+Python and Unity run as separate processes and talk over HTTP:
+
+```mermaid
+flowchart LR
+    trainer["Your training loop"] --> env["UnityVectorEnv<br/>Gymnasium VectorEnv"]
+    env <-->|"HTTP + protobuf"| session["VecEnvSession<br/>inside Unity"]
+    session --> agents["Your GymAgent components<br/>or Entities systems"]
 ```
 
 Build the project into a player, then drive it from Python. `num_envs` is how many copies of the agent Unity should run:

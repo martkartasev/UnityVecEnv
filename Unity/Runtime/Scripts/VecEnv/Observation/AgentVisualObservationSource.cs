@@ -62,26 +62,22 @@ namespace Scripts.VecEnv.Observation
             }
         }
 
-        internal AgentVisualObservation BuildObservation()
+        internal void WriteObservation(Span<byte> frame)
         {
+            EnsureLatestObservation(forceSynchronousIfMissing: true);
             var sourceBytes = GetLatestObservationBytes() ?? Array.Empty<byte>();
-            var snapshot = new byte[sourceBytes.Length];
-            if (sourceBytes.Length > 0)
+            if (sourceBytes.Length != frame.Length)
             {
-                Buffer.BlockCopy(sourceBytes, 0, snapshot, 0, sourceBytes.Length);
+                throw new InvalidOperationException(
+                    $"Visual observation '{ObservationName}' produced {sourceBytes.Length} bytes, " +
+                    $"but its description needs {frame.Length} bytes per frame.");
             }
 
+            sourceBytes.AsSpan().CopyTo(frame);
             if (verboseDebugLogging)
             {
-                LogObservationSummaryOnce("source-snapshot", ObservationName, snapshot);
+                LogObservationSummaryOnce("source-snapshot", ObservationName, frame);
             }
-
-            return new AgentVisualObservation
-            {
-                Name = ObservationName,
-                Data = snapshot,
-                DebugLoggingEnabled = verboseDebugLogging
-            };
         }
 
         internal VisualObservationDescription GetDescription()
@@ -100,19 +96,16 @@ namespace Scripts.VecEnv.Observation
         protected abstract void OnUpdateCapture();
         protected abstract void OnCaptureBlocking();
 
-        private static void LogObservationSummaryOnce(string stage, string observationName, byte[] data)
+        private static void LogObservationSummaryOnce(string stage, string observationName, ReadOnlySpan<byte> data)
         {
             var key = $"{stage}:{observationName}";
             var hasNonZero = false;
-            if (data != null)
+            for (int i = 0; i < data.Length; i++)
             {
-                for (int i = 0; i < data.Length; i++)
+                if (data[i] != 0)
                 {
-                    if (data[i] != 0)
-                    {
-                        hasNonZero = true;
-                        break;
-                    }
+                    hasNonZero = true;
+                    break;
                 }
             }
 
@@ -127,7 +120,7 @@ namespace Scripts.VecEnv.Observation
                 return;
             }
 
-            if (data == null || data.Length == 0)
+            if (data.Length == 0)
             {
                 Debug.Log($"Visual observation '{observationName}' {stage}: len=0");
                 return;
@@ -150,7 +143,7 @@ namespace Scripts.VecEnv.Observation
             }
 
             var sampleCount = Math.Min(8, data.Length);
-            var sample = string.Join(",", data.AsSpan(0, sampleCount).ToArray());
+            var sample = string.Join(",", data.Slice(0, sampleCount).ToArray());
             Debug.Log(
                 $"Visual observation '{observationName}' {stage}: len={data.Length} min={min} max={max} sample=[{sample}]");
         }

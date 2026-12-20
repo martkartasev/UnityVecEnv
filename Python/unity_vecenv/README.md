@@ -24,15 +24,15 @@ pip install "unity-vecenv[onnx]"    # optional: onnx and torch, for ONNX export 
 | Python | 3.10 or newer |
 | Gymnasium | 1.2 or newer, below 2.0 |
 | Unity Editor | 6000.0 or newer |
-| Unity package `com.mka.gymvecenv` | the same version as this package, for example `0.1.9` with tag `v0.1.9` |
+| Unity package `com.mka.gymvecenv` | the same version as this package, for example `0.2.0` with tag `v0.2.0` |
 
 Install the Unity package through **Window > Package Manager > + > Install package from git URL** with the URL of the matching tag, for example
 
 ```text
-https://github.com/martkartasev/UnityVecEnv.git?path=/Unity#v0.1.9
+https://github.com/martkartasev/UnityVecEnv.git?path=/Unity#v0.2.0
 ```
 
-or add that URL under `"dependencies"` in `Packages/manifest.json` as `"com.mka.gymvecenv"`. The project is in alpha, so install a specific version on both sides, for example `pip install unity-vecenv==0.1.9`. Published versions are listed under [tags](https://github.com/martkartasev/UnityVecEnv/tags).
+or add that URL under `"dependencies"` in `Packages/manifest.json` as `"com.mka.gymvecenv"`. The project is in alpha, so install a specific version on both sides, for example `pip install unity-vecenv==0.2.0`. Published versions are listed under [tags](https://github.com/martkartasev/UnityVecEnv/tags).
 
 ## Usage
 

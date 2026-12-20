@@ -1,6 +1,7 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
+using Scripts.VecEnv.Backends.GameObjects;
 using Scripts.VecEnv.Networking;
+using Scripts.VecEnv.Session;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Environment = System.Environment;
@@ -11,13 +12,10 @@ namespace Scripts.VecEnv.Core
     {
         public static bool LoadingDone = false;
         public static string SceneToLoad = null;
-        public static GymAgentManager GymAgentManager { get; set; }
         public static TransportSettings TransportSettings { get; private set; } = TransportSettings.Default;
         private static Dictionary<string, string> _args;
         private static bool _sceneCallbacksRegistered;
-        private static int? _configuredTimeoutMilliseconds;
-        private static int? _configuredPhysicsStepsPerGymStep;
-        private static int? _configuredAgentCount;
+        private static int _configuredAgentCount;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticState()
@@ -27,13 +25,10 @@ namespace Scripts.VecEnv.Core
 
             LoadingDone = false;
             SceneToLoad = null;
-            GymAgentManager = null;
             TransportSettings = TransportSettings.Default;
             _args = null;
             _sceneCallbacksRegistered = false;
-            _configuredTimeoutMilliseconds = null;
-            _configuredPhysicsStepsPerGymStep = null;
-            _configuredAgentCount = null;
+            _configuredAgentCount = 0;
         }
 
 
@@ -61,18 +56,6 @@ namespace Scripts.VecEnv.Core
             }
         }
 
-        public static void EnsureVecEnvInitialized()
-        {
-            EnsureSceneCallbacksRegistered();
-
-            GymAgentManager = CreateOrFetchSpawner();
-            ApplyConfiguredValues(GymAgentManager);
-
-            var manager = GymVecEnvManager.Instance;
-            manager.AgentManager = GymAgentManager;
-            ApplyConfiguredValues(manager);
-        }
-
         private static void ParseCommandLine()
         {
             _args = GetCommandlineArgs();
@@ -93,7 +76,7 @@ namespace Scripts.VecEnv.Core
             {
                 if (int.TryParse(timeout, out var timeoutValue))
                 {
-                    _configuredTimeoutMilliseconds = timeoutValue;
+                    GymVecEnv.Settings.TimeoutMilliseconds = timeoutValue;
                     Debug.Log($"Timeout value: {timeoutValue}");
                 }
             }
@@ -118,7 +101,7 @@ namespace Scripts.VecEnv.Core
             {
                 if (int.TryParse(requestPeriod, out var requestPeriodValue))
                 {
-                    _configuredPhysicsStepsPerGymStep = requestPeriodValue;
+                    GymVecEnv.Settings.PhysicsStepsPerGymStep = requestPeriodValue;
                     Debug.Log($"Request period value: {requestPeriodValue}");
                 }
             }
@@ -139,41 +122,6 @@ namespace Scripts.VecEnv.Core
             _sceneCallbacksRegistered = true;
         }
 
-        private static GymAgentManager CreateOrFetchSpawner()
-        {
-            if (GymAgentManager != null) return GymAgentManager;
-
-            var spawnerObject = new GameObject("AgentSpawner");
-            spawnerObject.hideFlags = HideFlags.HideAndDontSave;
-            spawnerObject.SetActive(false);
-
-            var component = spawnerObject.AddComponent<GymAgentManager>();
-            UnityEngine.Object.DontDestroyOnLoad(spawnerObject);
-
-            return component;
-        }
-
-        private static void ApplyConfiguredValues(GymAgentManager gymAgentManager)
-        {
-            if (_configuredAgentCount.HasValue)
-            {
-                gymAgentManager.agentCount = _configuredAgentCount.Value;
-            }
-        }
-
-        private static void ApplyConfiguredValues(GymVecEnvManager manager)
-        {
-            if (_configuredTimeoutMilliseconds.HasValue)
-            {
-                manager.timeoutMilliseconds = _configuredTimeoutMilliseconds.Value;
-            }
-
-            if (_configuredPhysicsStepsPerGymStep.HasValue)
-            {
-                manager.physicsStepsPerGymStep = _configuredPhysicsStepsPerGymStep.Value;
-            }
-        }
-
         private static bool SceneContainsGymContent(Scene scene)
         {
             return scene.IsValid() &&
@@ -181,12 +129,9 @@ namespace Scripts.VecEnv.Core
                     UnityEngine.Object.FindObjectsByType<GymAgent>(FindObjectsSortMode.None).Length > 0);
         }
 
-        private static void OnSceneUnloaded(Scene arg0)
+        private static void OnSceneUnloaded(Scene scene)
         {
-            if (GymVecEnvManager.IsInitialized)
-            {
-                GymVecEnvManager.Instance.ClearAgents();
-            }
+            (GymVecEnv.Session?.Backend as GameObjectBackend)?.HandleSceneUnloaded();
         }
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -197,8 +142,17 @@ namespace Scripts.VecEnv.Core
                 return;
             }
 
-            EnsureVecEnvInitialized();
-            GymAgentManager.HandleSceneLoad();
+            (EnsureSessionStarted().Backend as GameObjectBackend)?.HandleSceneLoaded();
+        }
+
+        internal static void RegisterAgent(GymAgent agent)
+        {
+            (EnsureSessionStarted().Backend as GameObjectBackend)?.RegisterAgent(agent);
+        }
+
+        private static VecEnvSession EnsureSessionStarted()
+        {
+            return GymVecEnv.Session ?? GymVecEnv.Start(new GameObjectBackend(_configuredAgentCount));
         }
 
         public static Dictionary<string, string> GetCommandlineArgs()

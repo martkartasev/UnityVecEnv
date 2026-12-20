@@ -1,6 +1,4 @@
-using System.Reflection;
 using Scripts.VecEnv.Core;
-using Scripts.VecEnv.Message;
 using Scripts.VecEnv.Observation;
 using UnityEditor;
 using UnityEngine;
@@ -14,8 +12,6 @@ namespace Editor.Scripts
         private const float RowH = 18f;
         private const float MaxPreviewWidth = 180f;
         private double _next;
-        private static readonly FieldInfo VisualObservationSourcesField =
-            typeof(GymAgent).GetField("visualObservationSources", BindingFlags.Instance | BindingFlags.NonPublic);
 
         private void OnEnable()
         {
@@ -53,82 +49,48 @@ namespace Editor.Scripts
                 if (!_showStats) return;
 
                 var agent = (GymAgent)target;
-                using (new EditorGUI.DisabledScope(false))
-                {
-                    var index = (int)typeof(GymAgent).GetField("_gymAgentIndex", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(agent);
-                    DrawRow("Gym Index", index.ToString());
+                DrawRow("Gym Index", agent.AgentIndex.ToString());
 
-                    EditorGUILayout.Space(4);
-                    var step = (int)typeof(GymAgent).GetField("CurrentStep", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(agent);
-                    DrawRow("Current Step", step.ToString());
+                EditorGUILayout.Space(4);
+                DrawRow("Current Step", agent.GetCurrentStep().ToString());
 
-                    EditorGUILayout.Space(4);
-                    DrawHeaderRow("Rewards", "");
-                    var episodeReward = (float)typeof(GymAgent).GetField("EpisodeReward", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(agent);
-                    var prevEpisodeReward = (float)typeof(GymAgent).GetField("PreviousEpisodeReward", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(agent);
-                    var latestStepReward = (float)typeof(GymAgent).GetField("_latestStepReward", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(agent);
+                EditorGUILayout.Space(4);
+                DrawHeaderRow("Rewards", "");
+                DrawRow("Previous", agent.LastEpisodeReward.ToString("0.####"));
+                DrawRow("Episode", agent.GetEpisodeReward().ToString("0.####"));
+                DrawRow("Current", agent.LatestStepReward.ToString("0.####"));
 
-                    DrawRow("Previous", prevEpisodeReward.ToString("0.####"));
-                    DrawRow("Episode", episodeReward.ToString("0.####"));
-                    DrawRow("Current", latestStepReward.ToString("0.####"));
+                var latestObservation = agent.LatestContinuousObservation;
+                DrawValues("Observations", agent.continuousObservations, latestObservation);
 
-                    var latestObs = (AgentObservation)typeof(GymAgent).GetField("_latestObservation", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(agent);
-                    if (agent.continuousObservations > 0 || latestObs.Continuous?.Length > 0)
-                    {
-                        EditorGUILayout.Space(8);
-                        DrawHeaderRow("Observations", "");
-                        DrawHeaderRow("Index", "Continuous");
-                        for (int i = 0; i < Mathf.Max(agent.continuousObservations, latestObs.Continuous?.Length ?? 0); i++)
-                        {
-                            if (latestObs.Continuous?.Length > i)
-                            {
-                                DrawRow(i.ToString(), latestObs.Continuous[i].ToString("0.####"));
-                            }
-                            else
-                            {
-                                DrawRow(i.ToString(), 0.ToString("0.####"));
-                            }
-                        }
-                    }
+                var latestAction = agent.LatestAction.Continuous ?? System.Array.Empty<float>();
+                DrawValues("Actions", agent.continuousActions, latestAction);
 
-                    var latestAction = (AgentAction)typeof(GymAgent).GetField("_latestAction", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(agent);
-                    if (agent.continuousActions > 0 || latestAction.Continuous?.Length > 0)
-                    {
-                        EditorGUILayout.Space(8);
-                        DrawHeaderRow("Actions", "");
-                        DrawHeaderRow("Index", "Continuous");
-                        for (int i = 0; i < Mathf.Max(agent.continuousActions, latestAction.Continuous?.Length ?? 0); i++)
-                        {
-                            if (latestAction.Continuous?.Length > i)
-                            {
-                                DrawRow(i.ToString(), latestAction.Continuous[i].ToString("0.####"));
-                            }
-                            else
-                            {
-                                DrawRow(i.ToString(), 0.ToString("0.####"));
-                            }
-                        }
-                    }
+                DrawVisualObservationPreviews(agent);
+            }
+        }
 
-                    DrawVisualObservationPreviews(agent);
-                }
+        private void DrawValues(string title, int declaredCount, System.ReadOnlySpan<float> values)
+        {
+            var rowCount = Mathf.Max(declaredCount, values.Length);
+            if (rowCount == 0) return;
+
+            EditorGUILayout.Space(8);
+            DrawHeaderRow(title, "");
+            DrawHeaderRow("Index", "Continuous");
+            for (var index = 0; index < rowCount; index++)
+            {
+                var value = index < values.Length ? values[index] : 0f;
+                DrawRow(index.ToString(), value.ToString("0.####"));
             }
         }
 
         private void DrawVisualObservationPreviews(GymAgent agent)
         {
-            if (VisualObservationSourcesField?.GetValue(agent) is not System.Collections.IEnumerable rawSources)
-            {
-                return;
-            }
-
             var hasAnySource = false;
-            foreach (var rawSource in rawSources)
+            foreach (var source in agent.VisualObservationSources)
             {
-                if (rawSource is not AgentVisualObservationSource source)
-                {
-                    continue;
-                }
+                if (source == null) continue;
 
                 if (!hasAnySource)
                 {

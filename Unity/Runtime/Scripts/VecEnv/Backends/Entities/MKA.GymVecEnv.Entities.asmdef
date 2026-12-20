@@ -1,0 +1,28 @@
+{
+    "name": "MKA.GymVecEnv.Entities",
+    "rootNamespace": "",
+    "references": [
+        "GUID:eae87e42cfccff34f85dd7a9b300df0a",
+        "GUID:91ad184f27544a8c84d8dffa91b81bb9",
+        "Unity.Entities",
+        "Unity.Collections",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "GYMVECENV_ENTITIES"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.entities",
+            "expression": "6.5.0",
+            "define": "GYMVECENV_ENTITIES"
+        }
+    ],
+    "noEngineReferences": false
+}

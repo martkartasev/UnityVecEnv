@@ -1,6 +1,6 @@
 {
   "name": "com.mka.gymvecenv",
-  "version": "0.1.9",
+  "version": "0.2.0",
   "displayName": "VecEnv Gymnasium Unity",
   "description": "A VecEnv api for defining Reinforcement Learning (RL) agents. Inspired by MLAgents",
   "unity": "6000.0",
@@ -13,5 +13,12 @@
   },
   "dependencies": {
     "com.unity.ai.inference": "2.4.1"
-  }
+  },
+  "samples": [
+    {
+      "displayName": "Entities Ball Chase",
+      "description": "A minimal Entities backend environment: Unity Physics spheres chasing random targets. Requires Entities, Entities Graphics and Unity Physics 6.5.0 or newer.",
+      "path": "Samples~/EntitiesBallChase"
+    }
+  ]
 }
