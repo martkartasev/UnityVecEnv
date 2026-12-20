@@ -1,3 +1,5 @@
+import socket
+
 import numpy as np
 import pytest
 from gymnasium import spaces
@@ -5,6 +7,7 @@ from gymnasium.vector import AutoresetMode
 
 from fake_connection import NO_CUSTOM_INFO, FakeConnection, box, environment_description, observation_batch
 from unity_vecenv import UnityVectorEnv
+from unity_vecenv.environment import unity_vector_env
 from unity_vecenv.protocol import CustomInfo, ResetResult, StepResult
 
 
@@ -37,8 +40,12 @@ def test_connection_and_executable_path_are_exclusive():
 
 
 def test_empty_environment_is_refused():
+    connection = FakeConnection(environment_description(num_envs=0))
+
     with pytest.raises(RuntimeError, match="Number of envs returns 0"):
-        UnityVectorEnv(connection=FakeConnection(environment_description(num_envs=0)))
+        UnityVectorEnv(connection=connection)
+
+    assert connection.closed
 
 
 def test_reset_sends_per_env_seeds_and_returns_custom_info_with_masks():
@@ -197,3 +204,40 @@ def test_close_closes_the_connection():
     env.close()
 
     assert connection.closed
+
+
+@pytest.fixture
+def busy_port():
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        yield listener.getsockname()[1]
+
+
+@pytest.fixture
+def connected_ports(monkeypatch):
+    ports = []
+
+    def connect(port):
+        ports.append(port)
+        return FakeConnection(environment_description())
+
+    monkeypatch.setattr(unity_vector_env, "HttpConnection", connect)
+    return ports
+
+
+def test_running_unity_is_contacted_only_on_the_given_port(busy_port, connected_ports):
+    env = UnityVectorEnv(start_process=False, port=busy_port - 1)
+
+    assert connected_ports == [busy_port - 1]
+    assert env.port == busy_port - 1
+
+
+def test_started_process_gets_the_first_free_port(busy_port, connected_ports, monkeypatch):
+    launches = []
+    monkeypatch.setattr(unity_vector_env, "start_unity_process", lambda path, **settings: launches.append(settings["port"]))
+
+    env = UnityVectorEnv("Game.exe", port=busy_port)
+
+    assert env.port > busy_port
+    assert launches == connected_ports == [env.port]

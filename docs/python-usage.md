@@ -55,7 +55,7 @@ env = UnityVectorEnv(
 )
 ```
 
-This is useful for connecting to the Unity Editor during development.
+This is useful for connecting to the Unity Editor during development. Only the given port is tried. If nothing answers there, the constructor retries for a while and then raises.
 
 
 ### Constructor parameters
@@ -67,7 +67,7 @@ This is useful for connecting to the Unity Editor during development.
 | `no_graphics` | `bool` | `True` | Run Unity in headless mode (no window). |
 | `time_scale` | `float` | `10` | Unity `Time.timeScale`. Values above `1` speed up simulation. |
 | `physics_steps_per_action` | `int` | `10` | Fixed-update steps Unity runs for each action; sent with every step as `StepRequest.physics_steps`. |
-| `port` | `int` | `50010` | Base HTTP port. Automatically incremented if the port is busy. |
+| `port` | `int` | `50010` | HTTP port. When Unity is launched, the first free port from here upwards is used; with `start_process=False`, exactly this port. |
 | `num_envs` | `int` | `1` | Number of parallel agents to request from Unity. |
 | `scene_load` | `str` | `""` | Scene name to load on startup (passed as a command-line argument). |
 | `log_file` | `str` | `""` | Prefix for Unity's player log; the port and `.log` are appended. Empty keeps Unity's default log location. |
@@ -132,6 +132,8 @@ Spaces are negotiated with Unity at initialization time. The environment reports
 | Both | `Dict{"continuous": Box, "discrete": ...}` |
 
 `single_observation_space` and `single_action_space` reflect the per-agent space. `observation_space` and `action_space` are their batched counterparts.
+
+Unity does not report ranges for continuous values. Actions are declared as `[-1, 1]`, so `ClipAction` and similar wrappers keep them in that range; observations are declared unbounded.
 
 ### Info dictionary
 
@@ -206,7 +208,11 @@ obs, rewards, dones, truncates, info = env.step(env.action_space.sample())
 env.close()
 ```
 
-Pass callables (lambdas or functions) rather than instantiated environments so that each instance is created in the right thread context.
+Pass callables (lambdas or functions) rather than instantiated environments, so that the Unity processes already started are closed if a later one fails to start.
+
+- Every instance must report the same single-agent spaces and environment parameters; a difference raises `ValueError`. `num_envs` may differ.
+- If an instance fails during `reset`, `step` or `reinitialize`, the call raises `RuntimeError` with the index of the instance. The original error is its `__cause__`. Processes are not restarted, so `close()` the environment and create a new one if Unity itself is gone.
+- `reset_wait` and `step_wait` accept a `timeout` in seconds and raise `TimeoutError` when it passes. The operation stays pending, so you can wait again.
 
 ### When to use it
 

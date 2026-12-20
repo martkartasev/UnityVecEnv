@@ -28,8 +28,8 @@ _FLOAT32_LE = np.dtype("<f4")
 _INT32_LE = np.dtype("<i4")
 _BOOL = np.dtype(np.bool_)
 _VALUE_TYPE_NAMES = {_FLOAT32_LE: "float32", _INT32_LE: "int32", _BOOL: "boolean"}
-_UNRANGED_LOW = -1.0
-_UNRANGED_HIGH = 1.0
+_UNRANGED_ACTION_LOW = -1.0
+_UNRANGED_ACTION_HIGH = 1.0
 
 _AUTORESET_MODES = {
     AutoresetMode.NEXT_STEP: wire.AUTO_RESET_MODE_NEXT_STEP,
@@ -80,15 +80,10 @@ class ProtobufSerializer:
             action_space=space_from_repeated(
                 response.single_action_space,
                 prefix="action",
-                default_low=_UNRANGED_LOW,
-                default_high=_UNRANGED_HIGH,
+                default_low=_UNRANGED_ACTION_LOW,
+                default_high=_UNRANGED_ACTION_HIGH,
             ),
-            state_observation_space=space_from_repeated(
-                response.single_observation_space,
-                prefix="obs",
-                default_low=_UNRANGED_LOW,
-                default_high=_UNRANGED_HIGH,
-            ),
+            state_observation_space=space_from_repeated(response.single_observation_space, prefix="obs"),
             visual_observation_spaces=visual_spaces_from_repeated(response.single_visual_observation_space),
             parameters=_decode_parameters(response.parameters),
         )

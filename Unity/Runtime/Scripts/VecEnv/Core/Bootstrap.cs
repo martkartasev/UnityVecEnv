@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using Scripts.VecEnv.Backends.GameObjects;
 using Scripts.VecEnv.Networking;
 using Scripts.VecEnv.Session;
@@ -83,9 +84,11 @@ namespace Scripts.VecEnv.Core
 
             if (_args.TryGetValue("-timescale", out var timeScale))
             {
-                float.TryParse(timeScale, out var timeScaleValue);
-                Time.timeScale = timeScaleValue;
-                Debug.Log($"Time scale value: {timeScaleValue}");
+                if (float.TryParse(timeScale, NumberStyles.Float, CultureInfo.InvariantCulture, out var timeScaleValue))
+                {
+                    Time.timeScale = timeScaleValue;
+                    Debug.Log($"Time scale value: {timeScaleValue}");
+                }
             }
 
             if (_args.TryGetValue("-agentcount", out var agents))
@@ -169,7 +172,7 @@ namespace Scripts.VecEnv.Core
                     var value = i < args.Length - 1 ? args[i + 1] : null;
                     value = value?.StartsWith("-") ?? false ? null : value;
 
-                    argDictionary.Add(arg, value);
+                    argDictionary[arg] = value;
                 }
             }
 

@@ -7,7 +7,7 @@ from gymnasium import spaces
 from gymnasium.vector import VectorEnv, AutoresetMode
 
 from unity_vecenv.connection import HttpConnection, UnityConnection
-from unity_vecenv.environment.network_utils import is_port_in_use
+from unity_vecenv.environment.network_utils import first_free_port
 from unity_vecenv.environment.spaces import batch_space, is_empty_placeholder_space
 from unity_vecenv.environment.unity_process import start_unity_process
 from unity_vecenv.protocol import (
@@ -209,16 +209,18 @@ class UnityVectorEnv(VectorEnv):
         self.process = None
 
         if connection is None:
-            while (start_process and is_port_in_use(self.port) or
-                   (not start_process and not is_port_in_use(self.port))):
-                self.port += 1
             if start_process:
+                self.port = first_free_port(port)
                 self.process = start_unity_process(executable_path, scene_load=scene_load, port=self.port, nr_agents=num_envs, batch_mode=batch_mode, no_graphics=no_graphics, timescale=self.time_scale, log_file=log_file)
             connection = HttpConnection(self.port)
         self.connection = connection
 
         self.scene_load = scene_load
-        self._apply_environment_description(self._initialize(num_envs, reload_scene=reload_scene))
+        try:
+            self._apply_environment_description(self._initialize(num_envs, reload_scene=reload_scene))
+        except BaseException:
+            self.close()
+            raise
 
     def reinitialize(
             self,

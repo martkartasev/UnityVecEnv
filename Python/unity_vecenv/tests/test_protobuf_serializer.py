@@ -58,9 +58,11 @@ def test_initialize_response_becomes_environment_description():
     assert description.num_envs == 2
     assert description.parameters == {"difficulty": 3}
     assert isinstance(description.state_observation_space, spaces.Box)
-    assert description.state_observation_space.low.tolist() == [-5.0, -1.0, -1.0]
-    assert description.state_observation_space.high.tolist() == [5.0, 1.0, 1.0]
+    assert description.state_observation_space.low.tolist() == [-5.0, -np.inf, -np.inf]
+    assert description.state_observation_space.high.tolist() == [5.0, np.inf, np.inf]
     assert isinstance(description.action_space, spaces.Dict)
+    assert description.action_space["continuous"].low.tolist() == [-1.0, -1.0]
+    assert description.action_space["continuous"].high.tolist() == [1.0, 1.0]
     assert description.action_space["discrete"] == spaces.Discrete(4)
     assert description.visual_observation_spaces == {}
 

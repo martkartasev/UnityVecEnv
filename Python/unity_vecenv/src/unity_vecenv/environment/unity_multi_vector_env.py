@@ -1,96 +1,54 @@
-import numpy as np
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple, Union
+import queue
+import threading
+from concurrent.futures import FIRST_EXCEPTION, Future, wait
+from contextlib import suppress
 from dataclasses import dataclass
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Union
+
+import numpy as np
 from gymnasium import spaces
 from gymnasium.vector import VectorEnv, AutoresetMode
 
+from unity_vecenv.environment.spaces import batch_space
 from unity_vecenv.environment.unity_vector_env import _normalize_reset_seeds, _normalize_ui_strings
 from unity_vecenv.protocol import EnvironmentParameterValue
 
-import threading
 
-
-class _ThreadWorker:
+class _EnvWorker:
     def __init__(self, env: VectorEnv):
         self.env = env
-        self.lock = threading.Lock()
-        self.has_action = threading.Event()
-        self.has_result = threading.Event()
-        self.closed = False
+        self._closed = False
+        self._calls: queue.SimpleQueue = queue.SimpleQueue()
+        threading.Thread(target=self._run_calls, daemon=True).start()
 
-        self._pending_action = None  # ("step", action, ui_strings), ("reset", seed, options) or ("reinitialize", kwargs)
-        self._result = None
+    def submit(self, function: Callable, *args, **kwargs) -> Future:
+        if self._closed:
+            raise RuntimeError("The environment is closed.")
+        result: Future = Future()
+        self._calls.put((result, function, args, kwargs))
+        return result
 
-        self._thread = threading.Thread(target=self._loop, daemon=True)
-        self._thread.start()
+    def close(self) -> None:
+        self._closed = True
+        self._calls.put(None)
+        _close_ignoring_errors(self.env)
 
-    def _loop(self):
+    def _run_calls(self) -> None:
         while True:
-            self.has_action.wait()
-            self.has_action.clear()
-
-            with self.lock:
-                if self.closed:
-                    return
-                cmd = self._pending_action
-
-            kind = cmd[0]
-            if kind == "step":
-                _, a, ui_strings = cmd
-                if ui_strings:
-                    res = self.env.step(a, ui_strings=ui_strings)
-                else:
-                    res = self.env.step(a)
-            elif kind == "reset":
-                _, seed, options = cmd
-                res = self.env.reset(seed=seed, options=options)
-            elif kind == "reinitialize":
-                _, kwargs = cmd
-                try:
-                    res = self.env.reinitialize(**kwargs)
-                except BaseException as exc:  # noqa: BLE001 - surfaced on the caller
-                    res = exc
-            else:
-                raise RuntimeError(f"Unknown worker command: {kind}")
-
-            with self.lock:
-                self._result = res
-            self.has_result.set()
-
-    def submit_step(self, action: np.ndarray, ui_strings: Sequence[str]):
-        self._submit(("step", action, ui_strings))
-
-    def submit_reset(self, seed, options):
-        self._submit(("reset", seed, options))
-
-    def submit_reinitialize(self, kwargs: Dict[str, Any]):
-        self._submit(("reinitialize", dict(kwargs)))
-
-    def _submit(self, command: tuple):
-        with self.lock:
-            self._pending_action = command
-            self._result = None
-        self.has_result.clear()
-        self.has_action.set()
-
-    def get_result(self, timeout: Optional[float] = None):
-        ok = self.has_result.wait(timeout=timeout)
-        if not ok:
-            raise TimeoutError("Worker timed out waiting for result")
-        with self.lock:
-            return self._result
-
-    def close(self):
-        with self.lock:
-            self.closed = True
-        self.has_action.set()
-        try:
-            self.env.close()
-        except Exception:
-            pass
+            call = self._calls.get()
+            if self._closed:
+                return
+            result, function, args, kwargs = call
+            try:
+                result.set_result(function(*args, **kwargs))
+            except BaseException as error:
+                result.set_exception(error)
 
 
-# -------- Flatten wrapper (thread workers) --------
+def _close_ignoring_errors(env: VectorEnv) -> None:
+    with suppress(Exception):
+        env.close()
+
 
 @dataclass(frozen=True)
 class _Slice:
@@ -133,15 +91,16 @@ def _split_by_slices(space: spaces.Space, batched, slices: Sequence[_Slice]):
     raise TypeError(f"Unsupported space type: {type(space)}")
 
 
+def _concat_rows(parts: Iterable[Any], dtype) -> np.ndarray:
+    return np.concatenate([np.asarray(part, dtype=dtype) for part in parts], axis=0)
+
+
 def _concat_by_space(space: spaces.Space, parts: Sequence[Any]):
     if isinstance(space, spaces.Box):
-        return np.concatenate([np.asarray(p) for p in parts], axis=0)
+        return _concat_rows(parts, space.dtype)
 
-    if isinstance(space, spaces.Discrete):
-        return np.concatenate([np.asarray(p, dtype=np.int64) for p in parts], axis=0)
-
-    if isinstance(space, spaces.MultiDiscrete) or isinstance(space, spaces.MultiBinary):
-        return np.concatenate([np.asarray(p, dtype=np.int64) for p in parts], axis=0)
+    if isinstance(space, (spaces.Discrete, spaces.MultiDiscrete, spaces.MultiBinary)):
+        return _concat_rows(parts, np.int64)
 
     if isinstance(space, spaces.Dict):
         return {k: _concat_by_space(space.spaces[k], [p[k] for p in parts]) for k in space.spaces.keys()}
@@ -151,109 +110,65 @@ def _concat_by_space(space: spaces.Space, parts: Sequence[Any]):
 
     raise TypeError(f"Unsupported space type: {type(space)}")
 
-def _concat_info_value(parts: Sequence[Any]):
-    sample = next((p for p in parts if p is not None), None)
-    if sample is None:
+
+def _merge_infos(infos: Sequence[Mapping[str, Any]], slices: Sequence[_Slice]) -> Dict[str, Any]:
+    merged = {
+        key: _merge_info_values(key, [info.get(key) for info in infos], slices)
+        for key in _keys_of_any(infos)
+    }
+    return {key: values for key, values in merged.items() if values is not None}
+
+
+def _merge_info_values(name: str, values: Sequence[Any], slices: Sequence[_Slice]):
+    reported = [value for value in values if value is not None]
+    if not reported:
         return None
 
-    if isinstance(sample, np.ndarray):
-        return np.concatenate([np.asarray(p) for p in parts if p is not None], axis=0)
+    if isinstance(reported[0], np.ndarray):
+        return _merge_info_rows(name, values, slices, row_like=reported[0])
 
-    if isinstance(sample, dict):
+    if isinstance(reported[0], dict):
         return {
-            key: _concat_info_value([p[key] if p is not None else None for p in parts])
-            for key in sample.keys()
+            key: _merge_info_values(
+                f"{name}.{key}", [None if value is None else value.get(key) for value in values], slices
+            )
+            for key in _keys_of_any(reported)
         }
 
-    if isinstance(sample, tuple):
-        return tuple(_concat_info_value([p[i] if p is not None else None for p in parts]) for i in range(len(sample)))
+    if isinstance(reported[0], tuple):
+        return tuple(
+            _merge_info_values(f"{name}[{i}]", [None if value is None else value[i] for value in values], slices)
+            for i in range(len(reported[0]))
+        )
 
-    raise TypeError(f"Unsupported info value type: {type(sample)}")
+    return list(values)
 
 
-def _merge_infos(infos_per_env: Sequence[Dict[str, Any]], slices: Sequence[_Slice]) -> Dict[str, Any]:
-    out: Dict[str, Any] = {}
-    keys = set()
-    for info in infos_per_env:
-        keys.update(info.keys())
-
-    n_total = slices[-1].end if slices else 0
-
-    for k in keys:
-        vals_raw = [info.get(k, None) for info in infos_per_env]
-        sample = next((v for v in vals_raw if v is not None), None)
-        if sample is None:
+def _merge_info_rows(name: str, values: Sequence[Any], slices: Sequence[_Slice], row_like: np.ndarray) -> np.ndarray:
+    merged = np.zeros((slices[-1].end,) + row_like.shape[1:], dtype=row_like.dtype)
+    for index, (value, rows) in enumerate(zip(values, slices)):
+        if value is None:
             continue
-
-        if isinstance(sample, np.ndarray):
-            sample_arr = np.asarray(sample)
-            merged = np.zeros((n_total,) + sample_arr.shape[1:], dtype=sample_arr.dtype)
-            for value, slc in zip(vals_raw, slices):
-                if value is None:
-                    continue
-                arr = np.asarray(value, dtype=sample_arr.dtype)
-                length = min(arr.shape[0], slc.size)
-                merged[slc.start:slc.start + length] = arr[:length]
-            out[k] = merged
-            continue
-
-        if isinstance(sample, dict) or isinstance(sample, tuple):
-            out[k] = _concat_info_value(vals_raw)
-            continue
-
-        out[k] = vals_raw
-
-    return out
+        if len(value) != rows.size:
+            raise ValueError(f"info '{name}' from Unity instance {index} has {len(value)} rows, expected {rows.size}.")
+        merged[rows.start:rows.end] = value
+    return merged
 
 
-def _copy_environment_parameters(env: VectorEnv) -> Dict[str, EnvironmentParameterValue]:
-    raw_parameters = getattr(env, "environment_parameters", None)
-    if raw_parameters is None:
-        return {}
-    return dict(raw_parameters)
+def _keys_of_any(mappings: Iterable[Mapping[str, Any]]) -> List[str]:
+    return list(dict.fromkeys(key for mapping in mappings for key in mapping))
 
 
-def _validate_environment_parameters(envs: Sequence[VectorEnv]) -> Dict[str, EnvironmentParameterValue]:
-    expected = _copy_environment_parameters(envs[0])
+def _value_shared_by_all(envs: Sequence[VectorEnv], attribute: str):
+    expected = getattr(envs[0], attribute, None)
     for index, env in enumerate(envs[1:], start=1):
-        actual = _copy_environment_parameters(env)
+        actual = getattr(env, attribute, None)
         if actual != expected:
             raise ValueError(
-                f"Sub-environment {index} reported different environment_parameters than the first sub-environment."
+                f"Unity instance {index} reported a different {attribute} than instance 0: {actual} instead of {expected}."
             )
     return expected
 
-def _batch_space(single: spaces.Space, num_envs: int) -> spaces.Space:
-    if isinstance(single, spaces.Box):
-        low = np.broadcast_to(single.low, (num_envs,) + single.shape)
-        high = np.broadcast_to(single.high, (num_envs,) + single.shape)
-        return spaces.Box(low=low, high=high, dtype=single.dtype)
-
-    if isinstance(single, spaces.Discrete):
-        # vector of independent discrete actions
-        return spaces.MultiDiscrete(
-            np.full((num_envs,), single.n, dtype=np.int64)
-        )
-
-    if isinstance(single, spaces.MultiDiscrete):
-        nvec = np.broadcast_to(single.nvec, (num_envs,) + single.nvec.shape)
-        return spaces.MultiDiscrete(nvec.astype(np.int64))
-
-    if isinstance(single, spaces.MultiBinary):
-        return spaces.MultiBinary((num_envs,) + single.shape)
-
-    if isinstance(single, spaces.Dict):
-        return spaces.Dict({
-            k: _batch_space(v, num_envs)
-            for k, v in single.spaces.items()
-        })
-
-    if isinstance(single, spaces.Tuple):
-        return spaces.Tuple(
-            tuple(_batch_space(s, num_envs) for s in single.spaces)
-        )
-
-    raise TypeError(f"Unsupported space type: {type(single)}")
 
 class FlattenedVectorEnvThreaded(VectorEnv):
     def __init__(self, envs: Union[Sequence[VectorEnv], Sequence[Callable[[], VectorEnv]]]):
@@ -261,21 +176,25 @@ class FlattenedVectorEnvThreaded(VectorEnv):
         if len(envs) == 0:
             raise ValueError("Need at least one sub-VectorEnv")
 
-        if callable(envs[0]):
-            self.envs = [fn() for fn in envs]  # type: ignore[misc]
-        else:
-            self.envs = list(envs)  # type: ignore[assignment]
+        self._pending_operation: Optional[str] = None
+        self._pending_results: List[Future] = []
+        self.envs: List[VectorEnv] = []
 
-        self._rebuild_layout()
+        given_factories = callable(envs[0])
+        try:
+            for env in envs:
+                self.envs.append(env() if given_factories else env)
+            self._rebuild_layout()
+        except BaseException:
+            if given_factories:
+                for env in self.envs:
+                    _close_ignoring_errors(env)
+            raise
 
-        # workers
-        self.workers = [_ThreadWorker(e) for e in self.envs]
-
-        self._pending_kind: Optional[str] = None
+        self.workers = [_EnvWorker(env) for env in self.envs]
 
     def _rebuild_layout(self) -> None:
-        """Recompute slices, spaces, metadata and buffers from the sub-envs, at construction and after reinitialize."""
-        # slices
+        """Recompute slices, spaces and metadata from the sub-envs, at construction and after reinitialize."""
         self._slices: List[_Slice] = []
         cur = 0
         for e in self.envs:
@@ -284,32 +203,17 @@ class FlattenedVectorEnvThreaded(VectorEnv):
             cur += m
         self.num_envs = cur
 
-        # spaces (assume identical single spaces)
-        e0 = self.envs[0]
-        sa0 = getattr(e0, "single_action_space", None) or e0.single_action_space
-        so0 = getattr(e0, "single_observation_space", None) or e0.single_observation_space
+        self.single_action_space = _value_shared_by_all(self.envs, "single_action_space")
+        self.single_observation_space = _value_shared_by_all(self.envs, "single_observation_space")
+        self.environment_parameters = dict(_value_shared_by_all(self.envs, "environment_parameters") or {})
 
-        self.single_action_space = sa0
-        self.single_observation_space = so0
+        self.action_space = batch_space(self.single_action_space, self.num_envs)
+        self.observation_space = batch_space(self.single_observation_space, self.num_envs)
 
-        self.action_space = _batch_space(sa0, self.num_envs)
-        self.observation_space = _batch_space(so0, self.num_envs)
-
-        self.metadata = dict(getattr(e0, "metadata", {}) or {})
+        self.metadata = dict(getattr(self.envs[0], "metadata", {}) or {})
         self.metadata["num_envs"] = self.num_envs
         self.metadata.setdefault("autoreset_mode", AutoresetMode.NEXT_STEP)
-        self.environment_parameters = _validate_environment_parameters(self.envs)
         self.metadata["environment_parameters"] = dict(self.environment_parameters)
-
-        self._rew_buf = np.empty((self.num_envs,), dtype=np.float32)
-        self._done_buf = np.empty((self.num_envs,), dtype=np.bool_)
-        self._trunc_buf = np.empty((self.num_envs,), dtype=np.bool_)
-
-        if isinstance(self.single_observation_space, spaces.Box):
-            obs_shape = (self.num_envs,) + self.single_observation_space.shape
-            self._obs_buf = np.empty(obs_shape, dtype=self.single_observation_space.dtype)
-        else:
-            self._obs_buf = None  # structured or discrete obs
 
     def reinitialize(
             self,
@@ -328,20 +232,10 @@ class FlattenedVectorEnvThreaded(VectorEnv):
             "scene_load": scene_load,
             "reload_scene": reload_scene,
         }
-        for worker in self.workers:
-            worker.submit_reinitialize(kwargs)
-        results = [worker.get_result(timeout=timeout) for worker in self.workers]
-
-        failures = [result for result in results if isinstance(result, BaseException)]
-        if failures:
-            raise RuntimeError(
-                f"{len(failures)} of {len(results)} Unity instances failed to "
-                f"re-initialize; first error: {failures[0]!r}"
-            ) from failures[0]
-
-        self._pending_kind = None
+        self._begin("reinitialize", [worker.submit(worker.env.reinitialize, **kwargs) for worker in self.workers])
+        descriptions = self._finish("reinitialize", timeout)
         self._rebuild_layout()
-        return results
+        return descriptions
 
     def reset(
             self,
@@ -350,10 +244,7 @@ class FlattenedVectorEnvThreaded(VectorEnv):
             options: Optional[dict] = None,
     ):
         self.reset_async(seed=seed, options=options)
-        obs, info = self.reset_wait()
-        if info is None:
-            info = {}
-        return obs, info
+        return self.reset_wait()
 
     def step(
             self,
@@ -361,12 +252,7 @@ class FlattenedVectorEnvThreaded(VectorEnv):
             ui_strings: Optional[Sequence[str]] = None,
     ):
         self.step_async(actions, ui_strings=ui_strings)
-        obs, rewards, dones, truncs, info = self.step_wait()
-        if info is None:
-            info = {}
-        return obs, rewards, dones, truncs, info
-
-    # --- splitting helpers ---
+        return self.step_wait()
 
     def _split_actions(self, actions):
         return _split_by_slices(self.single_action_space, actions, self._slices)
@@ -388,89 +274,77 @@ class FlattenedVectorEnvThreaded(VectorEnv):
             out.append(o)
         return out
 
-    # --- async API ---
+    def _begin(self, operation: str, results: List[Future]) -> None:
+        self._pending_operation = operation
+        self._pending_results = results
+
+    def _finish(self, operation: str, timeout: Optional[float]) -> List[Any]:
+        if self._pending_operation != operation:
+            raise RuntimeError(f"{operation}_wait called without pending {operation}_async")
+
+        results = self._pending_results
+        finished, unfinished = wait(results, timeout=timeout, return_when=FIRST_EXCEPTION)
+        failed_index = next(
+            (i for i, result in enumerate(results) if result in finished and result.exception() is not None), None
+        )
+
+        if failed_index is None and unfinished:
+            raise TimeoutError(f"Timed out waiting for {len(unfinished)} of {len(results)} Unity instances to {operation}.")
+
+        self._pending_operation = None
+        self._pending_results = []
+
+        if failed_index is not None:
+            error = results[failed_index].exception()
+            raise RuntimeError(f"Unity instance {failed_index} failed to {operation}: {error!r}") from error
+
+        return [result.result() for result in results]
 
     def reset_async(self, seed=None, options=None):
-        if self._pending_kind is not None:
+        if self._pending_operation is not None:
             raise RuntimeError("reset_async called while another async call is pending")
 
-        seeds_per_env = [None] * len(self.envs)
         if seed is None:
             seeds_per_env = [None] * len(self.envs)
         else:
             flattened_seeds = _normalize_reset_seeds(seed, self.num_envs)
-            for i, slc in enumerate(self._slices):
-                seeds_per_env[i] = flattened_seeds[slc.start:slc.end]
+            seeds_per_env = [flattened_seeds[slc.start:slc.end] for slc in self._slices]
 
         options_per_env = self._split_inits_from_options(options)
 
-        for w, s, o in zip(self.workers, seeds_per_env, options_per_env):
-            w.submit_reset(s, o)
-
-        self._pending_kind = "reset"
+        self._begin("reset", [
+            worker.submit(worker.env.reset, seed=env_seeds, options=env_options)
+            for worker, env_seeds, env_options in zip(self.workers, seeds_per_env, options_per_env)
+        ])
 
     def reset_wait(self, timeout: Optional[float] = None):
-        if self._pending_kind != "reset":
-            raise RuntimeError("reset_wait called without pending reset_async")
-
-        results = [w.get_result(timeout=timeout) for w in self.workers]
-        self._pending_kind = None
-
-        obs_parts = []
-        infos = []
-        for obs, info in results:
-            obs_parts.append(obs)
-            infos.append(info or {})
-
-        obs = _concat_by_space(self.single_observation_space, obs_parts)
-        return obs, _merge_infos(infos, self._slices)
+        observations, infos = zip(*self._finish("reset", timeout))
+        return (
+            _concat_by_space(self.single_observation_space, observations),
+            _merge_infos([info or {} for info in infos], self._slices),
+        )
 
     def step_async(self, actions, ui_strings: Optional[Sequence[str]] = None):
-        if self._pending_kind is not None:
+        if self._pending_operation is not None:
             raise RuntimeError("step_async called while another async call is pending")
 
         normalized_ui_strings = tuple(_normalize_ui_strings(ui_strings))
-        parts = self._split_actions(actions)
-        for w, a_part in zip(self.workers, parts):
-            w.submit_step(a_part, normalized_ui_strings)
-
-        self._pending_kind = "step"
+        overlay = {"ui_strings": normalized_ui_strings} if normalized_ui_strings else {}
+        self._begin("step", [
+            worker.submit(worker.env.step, env_actions, **overlay)
+            for worker, env_actions in zip(self.workers, self._split_actions(actions))
+        ])
 
     def step_wait(self, timeout: Optional[float] = None):
-        if self._pending_kind != "step":
-            raise RuntimeError("step_wait called without pending step_async")
-
-        results = [w.get_result(timeout=timeout) for w in self.workers]
-        self._pending_kind = None
-
-        infos = []
-        obs_parts = []
-        for (obs, rew, done, trunc, info), slc in zip(results, self._slices):
-            rew = np.asarray(rew, dtype=np.float32)
-            done = np.asarray(done, dtype=np.bool_)
-            trunc = np.asarray(trunc, dtype=np.bool_)
-
-            self._rew_buf[slc.start:slc.end] = rew
-            self._done_buf[slc.start:slc.end] = done
-            self._trunc_buf[slc.start:slc.end] = trunc
-
-            obs_parts.append(obs)
-            infos.append(info or {})
-
-        merged_info = _merge_infos(infos, self._slices)
-
-        if self._obs_buf is not None:
-            obs_cat = np.concatenate([np.asarray(o) for o in obs_parts], axis=0)
-            self._obs_buf[...] = obs_cat
-            obs_out = self._obs_buf
-        else:
-            obs_out = _concat_by_space(self.single_observation_space, obs_parts)
-
-        return obs_out, self._rew_buf, self._done_buf, self._trunc_buf, merged_info
+        observations, rewards, terminated, truncated, infos = zip(*self._finish("step", timeout))
+        return (
+            _concat_by_space(self.single_observation_space, observations),
+            _concat_rows(rewards, np.float32),
+            _concat_rows(terminated, np.bool_),
+            _concat_rows(truncated, np.bool_),
+            _merge_infos([info or {} for info in infos], self._slices),
+        )
 
     def close(self):
-        for w in self.workers:
-            w.close()
-
-
-
+        for worker in self.workers:
+            worker.close()
